@@ -147,8 +147,8 @@ $('refresh').addEventListener('click',refreshNews);
 
 const MAINTENANCE_END=1798334973021;
 function startSiteAfterMaintenance(){const screen=$('maintenance-screen');if(screen)screen.remove();refreshNews();setInterval(refreshNews,20*60*1000)}
-function updateMaintenanceClock(){const left=Math.max(0,MAINTENANCE_END-Date.now());const h=Math.floor(left/3600000),m=Math.floor((left%3600000)/60000),s=Math.floor((left%60000)/1000);$('maint-hours').textContent=String(h).padStart(2,'0');$('maint-minutes').textContent=String(m).padStart(2,'0');$('maint-seconds').textContent=String(s).padStart(2,'0');if(left<=0){clearInterval(maintenanceTimer);startSiteAfterMaintenance()}}
-if(Date.now()<MAINTENANCE_END){updateMaintenanceClock();const maintenanceTimer=setInterval(updateMaintenanceClock,1000)}else{startSiteAfterMaintenance()}
+let maintenanceTimer;function updateMaintenanceClock(){const left=Math.max(0,MAINTENANCE_END-Date.now());const h=Math.floor(left/3600000),m=Math.floor((left%3600000)/60000),s=Math.floor((left%60000)/1000);$('maint-hours').textContent=String(h).padStart(2,'0');$('maint-minutes').textContent=String(m).padStart(2,'0');$('maint-seconds').textContent=String(s).padStart(2,'0');if(left<=0){clearInterval(maintenanceTimer);startSiteAfterMaintenance()}}
+if(Date.now()<MAINTENANCE_END){updateMaintenanceClock();maintenanceTimer=setInterval(updateMaintenanceClock,1000)}else{startSiteAfterMaintenance()}
 
 </script>
 </body></html>
