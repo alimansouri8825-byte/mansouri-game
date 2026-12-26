@@ -112,10 +112,9 @@ function render(){
  }).join('');
 }
 function setStatus(text,kind=''){ $('status').className='status '+kind; $('status').textContent=text; }
-async function refreshNews(){
+let firstLoadFinished=false;function setLoaderProgress(value,label){const p=Math.max(0,Math.min(100,Math.round(value)));const fill=document.getElementById('loader-fill'),percent=document.getElementById('loader-percent'),state=document.getElementById('loader-state');if(fill)fill.style.width=p+'%';if(percent)percent.textContent=new Intl.NumberFormat('fa-IR').format(p)+'٪';if(state&&label)state.textContent=label;}function finishFirstLoad(){if(firstLoadFinished)return;firstLoadFinished=true;setLoaderProgress(100,'آماده‌ای! خوش اومدی به MANSOURI GAME');setTimeout(()=>{document.body.classList.remove('booting');document.body.classList.add('loaded');},450);}async function refreshNews(){
  if(busy)return;busy=true;$('refresh').disabled=true;$('refresh').textContent='در حال دریافت…';
- setStatus('در حال دریافت تازه‌ترین خبرها از رسانه‌ها…');
- const results=await Promise.allSettled(FEEDS.map(getFeed));
+ setStatus('در حال دریافت تازه‌ترین خبرها از رسانه‌ها…');if(!firstLoadFinished)setLoaderProgress(12,'در حال اتصال به رسانه‌های گیم فارسی');let completedFeeds=0;const results=await Promise.allSettled(FEEDS.map(async feed=>{try{return await getFeed(feed)}finally{completedFeeds++;if(!firstLoadFinished)setLoaderProgress(15+Math.round(completedFeeds/FEEDS.length*80),'دریافت خبر از '+feed.name+' • '+completedFeeds+' از '+FEEDS.length)}}));
  let incoming=[];let ok=0;let failed=[];
  results.forEach((r,i)=>{if(r.status==='fulfilled'){ok++;incoming.push(...r.value)}else{failed.push(FEEDS[i].name);console.warn('Feed error:',FEEDS[i].name,r.reason)}});
  const merged=new Map();
@@ -123,6 +122,7 @@ async function refreshNews(){
  allNews=[...merged.values()].sort((a,b)=>dateValue(b.date)-dateValue(a.date));
  try{localStorage.setItem('mansouriGameNews',JSON.stringify(allNews.slice(0,160)))}catch(e){}
  render();
+ if(!firstLoadFinished)finishFirstLoad();
  const now=new Date().toLocaleTimeString('fa-IR');
  if(ok){setStatus('بروزرسانی انجام شد • '+ok+' منبع پاسخ داد • '+allNews.length+' خبر در فهرست • آخرین بررسی: '+now+(failed.length?' • منابع ناموفق: '+failed.join('، '):''),failed.length?'':'ok')}
  else{setStatus('اتصال به سرویس دریافت خبر برقرار نشد. خبرهای ذخیره‌شده قبلی حفظ شده‌اند. اتصال اینترنت یا سرویس RSS را دوباره بررسی کن.','error')}
