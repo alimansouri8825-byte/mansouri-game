@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MANSOURI GAME | اخبار بازی</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--red:#e32636;--muted:#aaa;--line:#303030}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font-family:Tahoma,Arial,sans-serif}
+header{background:#111;border-bottom:3px solid var(--red);padding:22px 16px;text-align:center}.logo{font-size:clamp(24px,4vw,36px);font-weight:900;color:#ff3b4b;letter-spacing:1px}.sub{color:#bbb;font-size:12px;margin-top:8px}
+.hero{padding:42px 16px;text-align:center;background:radial-gradient(ellipse at top,#4b0d16 0,#17070a 42%,#090909 78%)}.hero h1{margin:0 0 10px;color:#ff5966;font-size:clamp(25px,4vw,38px)}.hero p{margin:0;color:#ddd;line-height:2}
+main{max-width:1250px;margin:auto;padding:22px 16px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}.toolbar input{flex:1;min-width:220px;background:#171717;color:#fff;border:1px solid #444;border-radius:9px;padding:13px;font:inherit}.btn{background:#292929;color:#fff;border:1px solid #555;border-radius:9px;padding:11px 16px;font:inherit;cursor:pointer}.btn.active,.btn.primary{background:var(--red);border-color:var(--red)}.btn:disabled{opacity:.55;cursor:wait}.status{background:#121212;border:1px solid var(--line);border-radius:10px;padding:12px;color:#ccc;font-size:13px;line-height:1.9;margin:12px 0}.status.error{border-color:#87313a;color:#ffb6bc}.status.ok{border-color:#285c3c;color:#b8efc9}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:18px;margin-top:18px}.card{background:var(--panel);border:1px solid #303030;border-radius:13px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:.18s}.card:hover{transform:translateY(-3px);border-color:#8f2731}.thumb{width:100%;height:180px;object-fit:cover;background:#202020;display:block}.noimg{height:180px;display:grid;place-items:center;background:linear-gradient(135deg,#25090e,#151515);color:#aaa;font-size:13px}.info{padding:15px;display:flex;flex-direction:column;gap:9px;flex:1}.tag{color:#ff6874;font-size:12px}.info h3{margin:0;font-size:16px;line-height:1.9}.desc{color:#c8c8c8;font-size:13px;line-height:1.9;margin:0}.meta{color:#999;font-size:11px;line-height:1.9;margin-top:auto}.source{color:#ff818a}.read{display:inline-block;margin-top:8px;color:#ff6874;font-size:13px;font-weight:bold;text-decoration:none}.read:hover{text-decoration:underline}.empty{grid-column:1/-1;text-align:center;color:#bbb;padding:40px 10px;background:#151515;border-radius:12px}.foot{text-align:center;color:#888;padding:28px 12px;border-top:1px solid #242424;margin-top:35px;font-size:12px}.small{color:#999;font-size:11px;line-height:1.8}
+@media(max-width:600px){.thumb,.noimg{height:165px}.toolbar .btn{flex:1}}
+</style></head>
+<body>
+<header><div class="logo">🔴 MANSOURI GAME</div><div class="sub">اخبار فارسی بازی • PC & ANDROID</div></header>
+<section class="hero"><h1>دنیای بازی، همیشه به‌روز!</h1><p>خبرهای تازه از رسانه‌های گیم فارسی‌زبان<br>از سایت‌های ایرانی، همراه با لینک مستقیم منبع</p></section>
+<main>
+<h2>📰 آخرین اخبار گیمینگ</h2>
+<div class="toolbar"><input id="search" type="search" placeholder="🔍 جست‌وجوی عنوان یا خبر..." autocomplete="off"><button id="refresh" class="btn primary">⟳ بروزرسانی خبرها</button></div>
+<div class="toolbar" id="filters"><button class="btn active" data-filter="all">همه</button><button class="btn" data-filter="PC">کامپیوتر 💻</button><button class="btn" data-filter="Android">اندروید 📱</button></div>
+<div id="status" class="status">در حال اتصال به منابع خبری…</div>
+<div id="grid" class="grid"><div class="empty">در حال دریافت خبرها…</div></div>
+<p class="small">خبرها و تصاویر از فیدهای رسانه‌های فارسی‌زبان دریافت می‌شوند. برای خواندن متن کامل، وارد وب‌سایت منبع شوید. نمایش تصویر به وجود تصویر در فید و در دسترس بودن سرور تصویر بستگی دارد.</p>
+</main>
+<footer class="foot"><strong style="color:#ff5966">MANSOURI GAME</strong><br>مجله اخبار بازی‌های کامپیوتر و اندروید</footer>
+<script>
+'use strict';
+const FEEDS=[
+ {name:'گیمفا',url:'https://gamefa.com/feed/',type:'mixed'},
+ {name:'ویجیاتو',url:'https://vigiato.net/feed',type:'mixed'},
+ {name:'زومجی',url:'https://www.zoomg.ir/feed/',type:'mixed'}
+];
+const API='https://api.rss2json.com/v1/api.json?rss_url=';
+let allNews=[];let activeFilter='all';let busy=false;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function validUrl(s){try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}}
+function extractImage(item){
+ if(item.thumbnail&&validUrl(item.thumbnail))return validUrl(item.thumbnail);
+ if(item.enclosure&&item.enclosure.link&&validUrl(item.enclosure.link))return validUrl(item.enclosure.link);
+ const html=(item.content||'')+' '+(item.description||'');
+ const doc=new DOMParser().parseFromString(html,'text/html');
+ const img=doc.querySelector('img[src],img[data-src]');
+ if(img)return validUrl(img.getAttribute('src')||img.getAttribute('data-src'));
+ return '';
+}
+function categoryFor(feed,item){
+ if(feed.type!=='mixed')return feed.type;
+ const t=((item.title||'')+' '+(item.description||'')+' '+(item.categories||[]).join(' ')).toLowerCase();
+ if(/android|mobile|ios|iphone|ipad|google play|app store|mobile game/.test(t))return 'Android';
+ return 'PC';
+}
+function dateValue(s){const d=new Date(s);return isNaN(d)?0:d.getTime()}
+function cleanDescription(s){const d=new DOMParser().parseFromString(String(s||''),'text/html').body.textContent||'';return d.replace(/\s+/g,' ').trim().slice(0,260)}
+async function getFeed(feed){
+ const endpoint=API+encodeURIComponent(feed.url);
+ const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),18000);
+ try{
+  const res=await fetch(endpoint,{signal:controller.signal,cache:'no-store'});
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  const data=await res.json();
+  if(data.status!=='ok'||!Array.isArray(data.items))throw new Error(data.message||'پاسخ فید معتبر نیست');
+  return data.items.map(item=>({title:item.title||'',description:cleanDescription(item.description||item.content),link:validUrl(item.link),image:extractImage(item),date:item.pubDate||'',source:feed.name,category:categoryFor(feed,item)})).filter(x=>x.title&&x.link);
+ }finally{clearTimeout(timer)}
+}
+function render(){
+ const q=$('search').value.trim().toLocaleLowerCase();
+ const list=allNews.filter(n=>(activeFilter==='all'||n.category===activeFilter)&&(!q||(n.title+' '+n.description+' '+n.source).toLocaleLowerCase().includes(q)));
+ if(!list.length){$('grid').innerHTML='<div class="empty">خبری برای نمایش پیدا نشد. دکمه بروزرسانی را بزن یا فیلتر دیگری انتخاب کن.</div>';return}
+ $('grid').innerHTML=list.map(n=>{
+  const image=n.image?'<img class="thumb" src="'+esc(n.image)+'" alt="'+esc(n.title)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'noimg\',textContent:\'تصویر در دسترس نیست\'}))">':'<div class="noimg">تصویری در فید ناشر نبود</div>';
+  const date=dateValue(n.date);const dateText=date?new Date(date).toLocaleString('fa-IR'):'تاریخ در فید ثبت نشده';
+  return '<article class="card">'+image+'<div class="info"><span class="tag">'+(n.category==='PC'?'کامپیوتر 💻':'اندروید 📱')+'</span><h3>'+esc(n.title)+'</h3>'+(n.description?'<p class="desc">'+esc(n.description)+'</p>':'')+'<div class="meta"><span class="source">'+esc(n.source)+'</span><br>'+esc(dateText)+'</div><a class="read" href="'+esc(n.link)+'" target="_blank" rel="noopener noreferrer">مطالعه در سایت ناشر ←</a></div></article>';
+ }).join('');
+}
+function setStatus(text,kind=''){ $('status').className='status '+kind; $('status').textContent=text; }
+async function refreshNews(){
+ if(busy)return;busy=true;$('refresh').disabled=true;$('refresh').textContent='در حال دریافت…';
+ setStatus('در حال دریافت تازه‌ترین خبرها از رسانه‌ها…');
+ const results=await Promise.allSettled(FEEDS.map(getFeed));
+ let incoming=[];let ok=0;let failed=[];
+ results.forEach((r,i)=>{if(r.status==='fulfilled'){ok++;incoming.push(...r.value)}else{failed.push(FEEDS[i].name);console.warn('Feed error:',FEEDS[i].name,r.reason)}});
+ const merged=new Map();
+ [...allNews,...incoming].forEach(n=>{if(n.link&&!merged.has(n.link))merged.set(n.link,n)});
+ allNews=[...merged.values()].sort((a,b)=>dateValue(b.date)-dateValue(a.date));
+ try{localStorage.setItem('mansouriGameNews',JSON.stringify(allNews.slice(0,160)))}catch(e){}
+ render();
+ const now=new Date().toLocaleTimeString('fa-IR');
+ if(ok){setStatus('بروزرسانی انجام شد • '+ok+' منبع پاسخ داد • '+allNews.length+' خبر در فهرست • آخرین بررسی: '+now+(failed.length?' • منابع ناموفق: '+failed.join('، '):''),failed.length?'':'ok')}
+ else{setStatus('اتصال به سرویس دریافت خبر برقرار نشد. خبرهای ذخیره‌شده قبلی حفظ شده‌اند. اتصال اینترنت یا سرویس RSS را دوباره بررسی کن.','error')}
+ busy=false;$('refresh').disabled=false;$('refresh').textContent='⟳ بروزرسانی خبرها';
+}
+try{const saved=JSON.parse(localStorage.getItem('mansouriGameNews')||'[]');if(Array.isArray(saved))allNews=saved;render();if(allNews.length)setStatus('خبرهای ذخیره‌شده نمایش داده شدند؛ در حال بررسی خبرهای تازه…')}catch(e){}
+$('search').addEventListener('input',render);
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll('#filters .btn').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('refresh').addEventListener('click',refreshNews);
+refreshNews();setInterval(refreshNews,20*60*1000);
+</script>
+</body></html>
