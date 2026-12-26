@@ -4,12 +4,50 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MANSOURI GAME | اخبار بازی</title>
 <style>
-:root{--bg:#090909;--panel:#151515;--red:#e32636;--muted:#aaa;--line:#303030}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font-family:Tahoma,Arial,sans-serif}
-header{background:#111;border-bottom:3px solid var(--red);padding:22px 16px;text-align:center}.logo{font-size:clamp(24px,4vw,36px);font-weight:900;color:#ff3b4b;letter-spacing:1px}.sub{color:#bbb;font-size:12px;margin-top:8px}
-.hero{padding:42px 16px;text-align:center;background:radial-gradient(ellipse at top,#4b0d16 0,#17070a 42%,#090909 78%)}.hero h1{margin:0 0 10px;color:#ff5966;font-size:clamp(25px,4vw,38px)}.hero p{margin:0;color:#ddd;line-height:2}
-main{max-width:1250px;margin:auto;padding:22px 16px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}.toolbar input{flex:1;min-width:220px;background:#171717;color:#fff;border:1px solid #444;border-radius:9px;padding:13px;font:inherit}.btn{background:#292929;color:#fff;border:1px solid #555;border-radius:9px;padding:11px 16px;font:inherit;cursor:pointer}.btn.active,.btn.primary{background:var(--red);border-color:var(--red)}.btn:disabled{opacity:.55;cursor:wait}.status{background:#121212;border:1px solid var(--line);border-radius:10px;padding:12px;color:#ccc;font-size:13px;line-height:1.9;margin:12px 0}.status.error{border-color:#87313a;color:#ffb6bc}.status.ok{border-color:#285c3c;color:#b8efc9}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:18px;margin-top:18px}.card{background:var(--panel);border:1px solid #303030;border-radius:13px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:.18s}.card:hover{transform:translateY(-3px);border-color:#8f2731}.thumb{width:100%;height:180px;object-fit:cover;background:#202020;display:block}.noimg{height:180px;display:grid;place-items:center;background:linear-gradient(135deg,#25090e,#151515);color:#aaa;font-size:13px}.info{padding:15px;display:flex;flex-direction:column;gap:9px;flex:1}.tag{color:#ff6874;font-size:12px}.info h3{margin:0;font-size:16px;line-height:1.9}.desc{color:#c8c8c8;font-size:13px;line-height:1.9;margin:0}.meta{color:#999;font-size:11px;line-height:1.9;margin-top:auto}.source{color:#ff818a}.read{display:inline-block;margin-top:8px;color:#ff6874;font-size:13px;font-weight:bold;text-decoration:none}.read:hover{text-decoration:underline}.empty{grid-column:1/-1;text-align:center;color:#bbb;padding:40px 10px;background:#151515;border-radius:12px}.foot{text-align:center;color:#888;padding:28px 12px;border-top:1px solid #242424;margin-top:35px;font-size:12px}.small{color:#999;font-size:11px;line-height:1.8}
-@media(max-width:600px){.thumb,.noimg{height:165px}.toolbar .btn{flex:1}}
+:root{color-scheme:dark;--bg:#07070b;--panel:#15131b;--red:#ff304f;--red2:#a90028;--muted:#aaa4b2;--line:rgba(255,255,255,.1);--glass:rgba(22,18,29,.76)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 50% -15%,rgba(180,0,45,.28),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(76,24,112,.13),transparent 35%),#07070b;color:#f8f5fa;font-family:Tahoma,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 82%)}
+header{position:relative;isolation:isolate;overflow:hidden;padding:28px 16px 25px;text-align:center;background:linear-gradient(145deg,rgba(28,18,29,.97),rgba(8,8,13,.96));border-bottom:1px solid rgba(255,48,79,.65);box-shadow:0 12px 45px rgba(0,0,0,.48),0 3px 25px rgba(255,24,65,.13)}
+header:before,header:after{content:"";position:absolute;z-index:-1;width:220px;height:220px;border-radius:50%;filter:blur(2px);background:radial-gradient(circle,rgba(255,38,77,.24),transparent 68%);top:-145px}
+header:before{right:8%}header:after{left:8%;background:radial-gradient(circle,rgba(119,38,190,.2),transparent 68%)}
+.logo{font-size:clamp(27px,5vw,43px);font-weight:1000;color:#ff405e;letter-spacing:2px;text-shadow:0 2px 0 #78001d,0 5px 0 #430014,0 10px 24px rgba(255,35,75,.48);transform:perspective(500px) rotateX(7deg)}
+.sub{color:#c6bdcb;font-size:12px;margin-top:12px;letter-spacing:1.2px}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:67px 16px 64px;text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(255,34,72,.25),transparent 54%),linear-gradient(135deg,#170811 0%,#100c18 52%,#09090e 100%);border-bottom:1px solid rgba(255,255,255,.06)}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(255,72,102,.2);border-radius:28px;transform:rotate(35deg) skew(-8deg);box-shadow:0 0 35px rgba(255,20,65,.12),inset 0 0 30px rgba(255,20,65,.06)}
+.hero:before{width:190px;height:190px;right:8%;top:-125px}.hero:after{width:130px;height:130px;left:10%;bottom:-105px;border-color:rgba(151,75,255,.2)}
+.hero h1{margin:0 0 15px;color:#fff;font-size:clamp(27px,4.5vw,43px);font-weight:900;text-shadow:0 3px 0 #810d2c,0 8px 26px rgba(255,38,80,.5)}
+.hero p{margin:0;color:#d9d0dc;line-height:2.1;font-size:14px}
+main{max-width:1320px;margin:auto;padding:30px 18px}
+main>h2{font-size:22px;margin:8px 0 20px;color:#fff;text-shadow:0 2px 16px rgba(255,45,82,.28)}
+.toolbar{display:flex;gap:11px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.toolbar input{flex:1;min-width:220px;background:linear-gradient(145deg,rgba(34,29,41,.95),rgba(15,14,20,.96));color:#fff;border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:15px 17px;font:inherit;outline:none;box-shadow:inset 0 2px 8px rgba(0,0,0,.45),0 8px 18px rgba(0,0,0,.18);transition:.25s}
+.toolbar input:focus{border-color:rgba(255,55,89,.8);box-shadow:0 0 0 3px rgba(255,48,79,.12),0 8px 24px rgba(0,0,0,.3)}
+.btn{position:relative;overflow:hidden;background:linear-gradient(145deg,#302a38,#17151d);color:#f7f1f8;border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:12px 17px;font:inherit;cursor:pointer;box-shadow:0 5px 0 #08070b,0 9px 18px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.1);transition:transform .18s,box-shadow .18s,border-color .18s}
+.btn:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.12),transparent 65%);transform:translateX(-130%);transition:transform .5s}
+.btn:hover:before{transform:translateX(130%)}.btn:hover{transform:translateY(-3px);border-color:rgba(255,74,103,.6);box-shadow:0 8px 0 #08070b,0 14px 25px rgba(0,0,0,.36),0 0 18px rgba(255,40,78,.12)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #08070b,0 4px 10px rgba(0,0,0,.3)}
+.btn.active,.btn.primary{background:linear-gradient(145deg,#ff4563,#b90035);border-color:#ff6178;color:white;text-shadow:0 1px 3px rgba(70,0,15,.5);box-shadow:0 5px 0 #69001f,0 10px 24px rgba(255,25,70,.22),inset 0 1px rgba(255,255,255,.3)}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.status{background:linear-gradient(145deg,rgba(29,25,36,.92),rgba(14,13,19,.94));border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:#d4ccd8;font-size:13px;line-height:1.9;margin:17px 0;box-shadow:0 10px 25px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035)}
+.status.error{border-color:#87313a;color:#ffb6bc}.status.ok{border-color:#285c3c;color:#b8efc9}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:23px;margin-top:24px;perspective:1200px}
+.card{position:relative;background:linear-gradient(150deg,rgba(34,29,42,.98),rgba(14,13,19,.99) 72%);border:1px solid rgba(255,255,255,.105);border-radius:19px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transform-style:preserve-3d;box-shadow:0 13px 0 -7px rgba(0,0,0,.8),0 20px 34px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.07);transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:2px;z-index:2;background:linear-gradient(90deg,transparent,#ff365a,#a43aff,transparent);opacity:.7}
+.card:hover{transform:translateY(-9px) rotateX(2deg) rotateY(-1deg);border-color:rgba(255,65,99,.58);box-shadow:0 17px 0 -7px rgba(0,0,0,.85),0 30px 45px rgba(0,0,0,.5),0 0 28px rgba(255,36,77,.13),inset 0 1px rgba(255,255,255,.1)}
+.thumb{width:100%;height:190px;object-fit:cover;background:#202020;display:block;filter:saturate(1.08);transition:transform .5s,filter .5s}
+.card:hover .thumb{transform:scale(1.045);filter:saturate(1.2)}
+.noimg{height:190px;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,rgba(255,38,78,.22),transparent 48%),linear-gradient(135deg,#2a0a18,#15111e 70%);color:#c7b9c9;font-size:13px;border-bottom:1px solid rgba(255,255,255,.07)}
+.info{position:relative;padding:17px;display:flex;flex-direction:column;gap:10px;flex:1;transform:translateZ(12px)}
+.tag{align-self:flex-start;color:#ff8194;font-size:11px;font-weight:bold;background:rgba(255,45,82,.1);border:1px solid rgba(255,75,105,.24);padding:5px 10px;border-radius:30px}
+.info h3{margin:0;font-size:16px;line-height:1.95;color:#fff}.desc{color:#c9c1ce;font-size:13px;line-height:2;margin:0}
+.meta{color:#a49baa;font-size:11px;line-height:1.9;margin-top:auto;padding-top:8px;border-top:1px solid rgba(255,255,255,.07)}.source{color:#ff8799}
+.read{display:inline-block;margin-top:8px;color:#ff7188;font-size:13px;font-weight:bold;text-decoration:none;transition:color .2s,transform .2s}.read:hover{color:#fff;text-decoration:none;transform:translateX(-3px)}
+.empty{grid-column:1/-1;text-align:center;color:#c9c0ce;padding:45px 14px;background:linear-gradient(145deg,rgba(35,28,42,.9),rgba(16,14,20,.95));border:1px solid var(--line);border-radius:18px;box-shadow:0 15px 30px rgba(0,0,0,.25)}
+.foot{text-align:center;color:#938b99;padding:32px 12px;border-top:1px solid rgba(255,255,255,.08);margin-top:42px;font-size:12px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.018))}
+.small{color:#9e96a4;font-size:11px;line-height:2;margin-top:24px}
+@media(max-width:600px){.hero{padding:52px 16px}.thumb,.noimg{height:170px}.toolbar .btn{flex:1}.grid{gap:17px}.card:hover{transform:translateY(-4px)}main{padding:24px 13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style></head>
 <body>
 <header><div class="logo">🔴 MANSOURI GAME</div><div class="sub">اخبار فارسی بازی • PC & ANDROID</div></header>
