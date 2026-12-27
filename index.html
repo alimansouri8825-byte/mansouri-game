@@ -428,6 +428,16 @@ main>h2,.sm-head h2{color:#fff;text-shadow:0 0 20px #ff315c45,0 0 24px #29f59a20
  .mg-menu-toggle,.mg-drawer,.card,.popular-card,.upcoming-card{transition:none!important}
 }
 
+
+/* Final polish: subtle digital title glitch and loader particles. */
+@keyframes mgTitleGlitch{0%,94%,100%{transform:translateX(0);filter:none}95%{transform:translateX(1px);filter:drop-shadow(-2px 0 #ff315c)}96%{transform:translateX(-1px);filter:drop-shadow(2px 0 #29f59a)}97%{transform:translateX(0);filter:none}}
+.section-head b{display:inline-block;animation:mgTitleGlitch 9s steps(1,end) infinite}
+.loader-orbit{pointer-events:none}
+.loader-orbit:before,.loader-orbit:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 17% 23%,#ff315c 0 1px,transparent 2px),radial-gradient(circle at 73% 18%,#29f59a 0 1px,transparent 2px),radial-gradient(circle at 88% 62%,#40d9ff 0 1px,transparent 2px),radial-gradient(circle at 32% 82%,#d65cff 0 1px,transparent 2px),radial-gradient(circle at 54% 7%,#fff 0 1px,transparent 2px);opacity:.8;animation:mgParticleFloat 13s ease-in-out infinite alternate}
+.loader-orbit:after{transform:rotate(45deg) scale(.86);opacity:.55;animation-duration:17s;animation-direction:alternate-reverse}
+@keyframes mgParticleFloat{from{transform:rotate(0deg) scale(.94);opacity:.35}to{transform:rotate(35deg) scale(1.06);opacity:.9}}
+@media(prefers-reduced-motion:reduce){.section-head b,.loader-orbit:before,.loader-orbit:after{animation:none!important}}
+
 </style></head>
 <body class="booting"><div id="loading-screen"><div class="loader-orbit"></div><div class="loader-orbit orbit-two"></div><div class="loader-core"><div class="logo loader-logo"><span class="mg-mark" aria-label="نماد MANSOURI GAME"><svg class="mg-symbol" viewBox="0 0 100 100" role="img" aria-label="نماد اختصاصی MANSOURI GAME" xmlns="http://www.w3.org/2000/svg"><path d="M17 25 35 12 49 25 34 41 23 60 41 82" fill="none" stroke="#ff315c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="m83 25-18-13-14 13 15 16 11 19-18 22" fill="none" stroke="#27f59a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="m50 17 10 10-10 10-10-10 10-10Z" fill="#40d9ff"/><path d="m50 34 17 16-17 17-17-17 17-16Z" fill="none" stroke="#b65cff" stroke-width="5" stroke-linejoin="round"/><path d="m50 43 8 7-8 8-8-8 8-7Z" fill="#fff"/><path d="M50 68v12" stroke="#ff315c" stroke-width="6" stroke-linecap="round"/></svg></span></div><div class="loader-caption">در حال آماده‌سازی دنیای بازی‌ها...</div><div class="loader-percent" id="loader-percent">۰٪</div><div class="loader-track"><div id="loader-fill"></div></div><div class="loader-state" id="loader-state">در حال اتصال به منابع خبری</div></div></div>
 <header id="top"><div class="logo"><span class="mg-mark" aria-label="نماد MANSOURI GAME"><svg class="mg-symbol" viewBox="0 0 100 100" role="img" aria-label="نماد اختصاصی MANSOURI GAME" xmlns="http://www.w3.org/2000/svg"><path d="M17 25 35 12 49 25 34 41 23 60 41 82" fill="none" stroke="#ff315c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="m83 25-18-13-14 13 15 16 11 19-18 22" fill="none" stroke="#27f59a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="m50 17 10 10-10 10-10-10 10-10Z" fill="#40d9ff"/><path d="m50 34 17 16-17 17-17-17 17-16Z" fill="none" stroke="#b65cff" stroke-width="5" stroke-linejoin="round"/><path d="m50 43 8 7-8 8-8-8 8-7Z" fill="#fff"/><path d="M50 68v12" stroke="#ff315c" stroke-width="6" stroke-linecap="round"/></svg></span></div><div class="sub">اخبار فارسی بازی • PC & ANDROID</div></header>
@@ -781,7 +791,7 @@ finishFirstLoad();refreshNews();setInterval(refreshNews,20*60*1000);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&body.classList.contains('mg-menu-open'))setMenu(false)});
  const revealTargets=document.querySelectorAll('.hero,.mg-visual-gallery,.system-launch,.feature-wrap,.popular-section,.upcoming-section,#system-monitor,main>h2,.toolbar,#status,#grid,.foot');
  if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('mg-inview');observer.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('mg-inview');observer.unobserve(entry.target)}}),{threshold:0,rootMargin:'0px 0px -35px 0px'});
   revealTargets.forEach(el=>{el.classList.add('mg-reveal');observer.observe(el)});
  }else revealTargets.forEach(el=>el.classList.add('mg-inview'));
  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
