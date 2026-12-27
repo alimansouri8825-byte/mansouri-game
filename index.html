@@ -397,7 +397,7 @@ function render(){
    : '<div class="mg-news-fallback" role="img" aria-label="لوگوی MANSOURI GAME"><span class="mg-fallback-mark">MG</span><b>MANSOURI GAME</b><small>GAMING NEWS</small></div>';
   const timestamp=dateValue(news.date);
   const dateText=timestamp?new Date(timestamp).toLocaleString('fa-IR'):'تاریخ در فید ثبت نشده';
-  return '<article class="card">'+image+'<div class="info"><span class="tag">'+(news.category==='PC'?'کامپیوتر 💻':'اندروید 📱')+'</span><h3>'+esc(news.title)+'</h3>'+(news.description?'<p class="desc">'+esc(news.description)+'</p>':'')+'<div class="meta">'+esc(dateText)+'</div><a class="read" href="'+esc(news.link)+'" target="_blank" rel="noopener noreferrer">ادامه خبر ←</a></div></article>';
+  return '<article class="card">'+image+'<div class="info"><span class="tag">'+(news.category==='PC'?'کامپیوتر 💻':'اندروید 📱')+'</span><h3>'+esc(news.title)+'</h3>'+(news.description?'<p class="desc">'+esc(news.description)+'</p>':'')+'<div class="meta">'+esc(dateText)+'</div></div></article>';
  }).join('')+(list.length>visible.length?'<button class="btn load-more" type="button">نمایش خبرهای بیشتر ('+Math.min(list.length-visible.length,36)+' خبر دیگر)</button>':'');
  grid.querySelectorAll('img.thumb').forEach(img=>{
   img.addEventListener('error',()=>{
