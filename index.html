@@ -202,8 +202,6 @@ header:before,header:after{width:360px;height:360px;top:-245px;filter:blur(8px)}
 .sports-news-card h3{margin:0;font-size:14px;line-height:1.9;color:#fff}
 .sports-news-card p{margin:0;color:#b9c5d5;font-size:12px;line-height:1.9}
 .sports-news-card .meta{margin-top:auto}
-.sports-news-card a{color:#7edcff;text-decoration:none;font-size:12px;font-weight:bold}
-.sports-news-card a:hover{color:#fff}
 @media(max-width:600px){.sports-news-grid{grid-template-columns:1fr 1fr;gap:10px}.sports-news-card img,.sports-news-noimg{height:115px}.sports-news-card-body{padding:11px}.sports-news-card h3{font-size:12px}}
 @media(max-width:390px){.sports-news-grid{grid-template-columns:1fr}}
 
@@ -222,7 +220,7 @@ header:before,header:after{width:360px;height:360px;top:-245px;filter:blur(8px)}
  <div class="section-head"><span>MG SPORTS NEWS</span><b>آخرین اخبار ورزشی</b></div>
  <div class="sports-news-panel">
   <div class="hub-heading"><div class="section-head"><span>IRANIAN SPORTS MEDIA</span><b>خبرهای تازه از رسانه‌های ورزشی ایران</b></div><span class="hub-chip">دریافت خودکار خبرها</span></div>
-  <p>خبرها از فیدهای ورزشی خبرگزاری‌های مهر و خبرآنلاین و خبرهای ورزشی ایسنا گردآوری می‌شوند. تصویر هر خبر، در صورت وجود در فید ناشر، کنار همان خبر نمایش داده می‌شود.</p>
+  <p>خبرها از فیدهای ورزشی خبرگزاری‌های مهر و خبرآنلاین و خبرهای ورزشی ایسنا گردآوری می‌شوند. عکس، تیتر و خلاصه هر خبر مستقیماً داخل همین سایت نمایش داده می‌شود؛ برای دیدن خبرها نیازی به ورود به سایت ناشر نیست.</p>
   <div class="sports-news-actions"><button id="sports-refresh" class="btn primary">⟳ بروزرسانی اخبار ورزشی</button><span id="sports-status" class="sports-news-state">در حال اتصال به منابع ورزشی…</span></div>
   <div id="sports-grid" class="sports-news-grid"><div class="fixture-empty">در حال دریافت اخبار ورزشی…</div></div>
  </div>
@@ -348,7 +346,7 @@ async function refreshSports(){
   grid.innerHTML=list.map(n=>{
    const image=n.image?'<img src="'+esc(n.image)+'" alt="'+esc(n.title)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'sports-news-noimg\',textContent:\'تصویر در دسترس نیست\'}))">':'<div class="sports-news-noimg">تصویر در فید موجود نیست</div>';
    const date=dateValue(n.date),dateText=date?new Date(date).toLocaleString('fa-IR'):'تاریخ ثبت نشده';
-   return '<article class="sports-news-card">'+image+'<div class="sports-news-card-body"><h3>'+esc(n.title)+'</h3>'+(n.description?'<p>'+esc(n.description)+'</p>':'')+'<div class="meta"><span class="source">'+esc(n.source)+'</span><br>'+esc(dateText)+'</div><a href="'+esc(n.link)+'" target="_blank" rel="noopener noreferrer">ادامه خبر در منبع ↗</a></div></article>';
+   return '<article class="sports-news-card">'+image+'<div class="sports-news-card-body"><h3>'+esc(n.title)+'</h3>'+(n.description?'<p>'+esc(n.description)+'</p>':'')+'<div class="meta"><span class="source">'+esc(n.source)+'</span><br>'+esc(dateText)+'</div></div></article>';
   }).join('');
   status.textContent='دریافت شد: '+list.length+' خبر • '+ok+' منبع پاسخ داد'+(failed.length?' • ناموفق: '+failed.join('، '):'');
  }else{
