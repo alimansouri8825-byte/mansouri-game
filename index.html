@@ -261,6 +261,48 @@ header:before,header:after{width:360px;height:360px;top:-245px;filter:blur(8px)}
 .sm-back{color:#75d7ff;text-decoration:none;font-size:12px}
 @media(max-width:600px){.system-launch{padding:0 13px}.system-launch-card{align-items:flex-start;flex-direction:column;padding:18px}.system-launch-btn{width:100%}#system-monitor{padding:17px 12px}.sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sm-card{padding:12px}.sm-value{font-size:19px}}
 
+
+/* ===== MANSOURI GAME GLOBAL DESIGN PASS ===== */
+:root{--mg-cyan:#46d7ff;--mg-purple:#9c7bff;--mg-pink:#ff426d}
+html{scroll-padding-top:18px}
+body{background-color:#050711;background-image:radial-gradient(ellipse at 12% 8%,#087acb25,transparent 34%),radial-gradient(ellipse at 88% 22%,#8439d51c,transparent 32%),radial-gradient(ellipse at 50% -12%,#ff17451b,transparent 43%),linear-gradient(180deg,#070914 0%,#090c18 52%,#05060c 100%)}
+::selection{background:#27bfff66;color:#fff}
+:focus-visible{outline:2px solid var(--mg-cyan)!important;outline-offset:3px}
+header{position:relative;z-index:5;backdrop-filter:blur(18px);border-bottom-color:#4bd6ff88}
+.hero{min-height:390px;padding:82px 18px 78px;background:radial-gradient(ellipse at 50% 5%,#ff315c36,transparent 52%),radial-gradient(ellipse at 12% 85%,#168dff2d,transparent 42%),linear-gradient(130deg,#100b1d 0%,#170b19 45%,#080d19 100%)}
+.hero h1{font-size:clamp(30px,5vw,56px);line-height:1.55;text-wrap:balance}.hero p{max-width:760px;font-size:clamp(13px,1.6vw,16px);text-wrap:balance}
+.hero-orb{width:min(54vw,360px);height:min(54vw,360px);border-color:#5ddcff55;box-shadow:0 0 90px #168dff26,inset 0 0 55px #ff315c18}
+.hero-link,.system-launch-btn{transition:transform .22s ease,filter .22s ease,box-shadow .22s ease}
+.hero-link:hover,.system-launch-btn:hover{transform:translateY(-3px);filter:brightness(1.13);box-shadow:0 12px 32px #168dff35}
+.mg-visual-gallery{max-width:1320px;margin:26px auto;padding:0 18px;gap:16px}
+.mg-visual-tile{min-height:190px;border:1px solid #53cfff42;border-radius:22px;box-shadow:0 20px 48px #0007,inset 0 1px #ffffff18;transition:transform .3s,border-color .3s,box-shadow .3s}
+.mg-visual-tile:hover{transform:translateY(-5px);border-color:#53d9ffad;box-shadow:0 24px 55px #0009,0 0 28px #168dff20}
+.system-launch-card{border:1px solid #48cfff66;background:linear-gradient(115deg,#10182aee,#17101ff2 55%,#0a111d);box-shadow:0 22px 65px #0008,0 0 35px #168dff18}
+.feature-wrap,.popular-section,.upcoming-section,main{max-width:1320px}
+.section-head{position:relative;padding-right:15px}.section-head:before{content:"";position:absolute;right:0;top:3px;bottom:3px;width:3px;border-radius:5px;background:linear-gradient(#ff426d,#46d7ff);box-shadow:0 0 15px #46d7ff77}
+.section-head b{font-size:clamp(19px,2.4vw,25px)}
+.featured-slider{min-height:270px;border-radius:23px}.featured-item{min-height:270px;padding:clamp(20px,4vw,38px)}
+.popular-card,.upcoming-card{position:relative;overflow:hidden;border-color:#ffffff20;border-radius:20px;box-shadow:0 16px 38px #0006,inset 0 1px #ffffff10;transition:transform .28s,border-color .28s,box-shadow .28s}
+.popular-card:hover,.upcoming-card:hover{transform:translateY(-6px);border-color:#4bd6ff88;box-shadow:0 23px 48px #0009,0 0 24px #168dff20}
+.popular-art-img{display:block;width:100%;height:118px;object-fit:cover;border-radius:12px;margin-bottom:5px;transition:transform .4s,filter .4s}
+.popular-card:hover .popular-art-img{transform:scale(1.035);filter:saturate(1.2)}
+.popular-card:has(.popular-art-img[style*="display: none"]){background:radial-gradient(circle at 50% 30%,#147cb844,transparent 60%),linear-gradient(145deg,#21142b,#0c1320)}
+.upcoming-art{height:135px;border:1px solid #ffffff15;box-shadow:inset 0 0 35px #0005;font-size:clamp(19px,2.8vw,27px)}
+#system-monitor{margin-top:42px;padding:clamp(18px,3vw,30px);border-radius:25px;border-color:#4bd6ff77;background:radial-gradient(ellipse at 100% 0,#168dff18,transparent 45%),linear-gradient(145deg,#101827f5,#0a0c16f8);box-shadow:0 28px 80px #0009,0 0 42px #168dff16}
+.sm-intro{margin:8px 0 0;color:#aab8ca;font-size:12px;line-height:1.8}
+.sm-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:14px}
+.sm-card{padding:18px;border-radius:17px;border-color:#ffffff1b;background:linear-gradient(145deg,#182237,#101522);transition:transform .22s,border-color .22s,box-shadow .22s}
+.sm-card:hover{transform:translateY(-3px);border-color:#46d7ff66;box-shadow:0 12px 30px #0005,0 0 18px #168dff15}
+.sm-label{color:#8edfff;font-size:12px}.sm-value{font-size:clamp(18px,2.3vw,25px);text-align:right}
+.sm-disclaimer{border-color:#46d7ff35;background:#168dff0c;color:#b9c9dc}
+.sm-actions button{transition:background .2s,transform .2s}.sm-actions button:hover{background:#168dff40;transform:translateY(-2px)}
+.toolbar input{min-height:49px}.btn{min-height:43px}.card{border-radius:21px}.card:hover{transform:translateY(-7px)}
+.thumb,.noimg,.mg-news-fallback{height:205px}.info{padding:19px}.info h3{font-size:16px}.read{align-self:flex-start;padding:8px 0}
+.status{border-radius:16px}.empty{border-radius:20px}.foot{padding:42px 14px}
+@media(min-width:1000px){.hero{min-height:430px}.mg-visual-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.mg-visual-tile{min-height:220px}}
+@media(max-width:700px){.hero{min-height:340px;padding:60px 15px}.mg-visual-gallery{padding:0 13px;gap:11px}.mg-visual-tile{min-height:145px}.popular-art-img{height:100px}.sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sm-card{padding:13px}.sm-value{font-size:17px}.thumb,.noimg,.mg-news-fallback{height:180px}}
+@media(max-width:390px){.sm-grid{grid-template-columns:1fr}.brand-name{font-size:18px}.hero-actions{gap:8px}.hero-link{padding:11px 14px}}
+@media(prefers-reduced-motion:reduce){.mg-visual-tile,.popular-card,.upcoming-card,.sm-card,.hero-link,.system-launch-btn{transition:none!important}.mg-visual-tile:hover,.popular-card:hover,.upcoming-card:hover,.sm-card:hover{transform:none}}
 </style></head>
 <body class="booting"><div id="loading-screen"><div class="loader-orbit"></div><div class="loader-orbit orbit-two"></div><div class="loader-core"><div class="logo loader-logo"><span class="mg-mark">MG</span><span class="brand-name">MANSOURI GAME</span></div><div class="loader-caption">در حال آماده‌سازی دنیای بازی‌ها...</div><div class="loader-percent" id="loader-percent">۰٪</div><div class="loader-track"><div id="loader-fill"></div></div><div class="loader-state" id="loader-state">در حال اتصال به منابع خبری</div></div></div>
 <header><div class="logo"><span class="mg-mark">MG</span><span class="brand-name">MANSOURI GAME</span></div><div class="sub">اخبار فارسی بازی • PC & ANDROID</div></header>
@@ -270,7 +312,7 @@ header:before,header:after{width:360px;height:360px;top:-245px;filter:blur(8px)}
  <article class="mg-visual-tile"><div class="mg-visual-copy"><span>GAMING GEAR</span><b>تجهیزات و دنیای گیم</b></div></article>
 </section>
 <section class="system-launch" aria-label="مانیتور زنده سیستم">
- <div class="system-launch-card"><div><b>🖥️ MANSOURI LIVE SYSTEM MONITOR</b><p>داشبورد زنده مشخصات دستگاه، نرخ فریم مرورگر، باتری و وضعیت اتصال اینترنت</p></div><a class="system-launch-btn" href="#system-monitor">ورود به مانیتور سیستم ←</a></div>
+ <div class="system-launch-card"><div><b>🖥️ MANSOURI LIVE SYSTEM MONITOR</b><p>نمایش مشخصات قابل‌شناسایی گوشی و لپ‌تاپ؛ بدون نصب برنامه</p></div><a class="system-launch-btn" href="#system-monitor">ورود به مانیتور سیستم ←</a></div>
 </section>
 <section id="featured" class="feature-wrap"><div class="section-head"><span>FEATURED NEWS</span><b>اخبار ویژه</b></div><div id="featured-slider" class="featured-slider"><div class="feature-placeholder">در حال آماده‌سازی اخبار ویژه…</div></div></section>
 <main>
@@ -279,23 +321,25 @@ header:before,header:after{width:360px;height:360px;top:-245px;filter:blur(8px)}
 
 
 
-<section id="system-monitor" aria-label="مانیتور زنده سیستم">
- <div class="sm-head"><div><span class="hero-kicker">LIVE DEVICE DASHBOARD</span><h2>مانیتور زنده سیستم</h2></div><span class="sm-live" id="sm-live-state">در حال آماده‌سازی</span></div>
+<section id="system-monitor" aria-label="مشخصات دستگاه">
+ <div class="sm-head"><div><span class="hero-kicker">LIVE DEVICE PROFILE</span><h2>مشخصات دستگاه</h2><p class="sm-intro">اطلاعاتی که مرورگر اجازه شناسایی آن‌ها را می‌دهد؛ بدون نصب برنامه</p></div><span class="sm-live" id="sm-live-state">در حال آماده‌سازی</span></div>
  <div class="sm-grid">
-  <article class="sm-card"><span class="sm-label">FPS مرورگر</span><strong class="sm-value" id="sm-fps">--</strong><span class="sm-note">نرخ فریم همین صفحه، نه FPS بازی‌ها</span><div class="sm-bar"><i id="sm-fps-bar"></i></div></article>
-  <article class="sm-card"><span class="sm-label">پردازنده · هسته‌های منطقی</span><strong class="sm-value" id="sm-cores">--</strong><span class="sm-note">تعداد هسته‌هایی که مرورگر گزارش می‌کند</span></article>
-  <article class="sm-card"><span class="sm-label">حافظه دستگاه</span><strong class="sm-value" id="sm-ram">--</strong><span class="sm-note">برآورد کلی مرورگر؛ میزان RAM مصرف‌شده سیستم نیست</span></article>
+  <article class="sm-card"><span class="sm-label">نوع دستگاه</span><strong class="sm-value" id="sm-device">--</strong><span class="sm-note">گوشی، تبلت یا رایانه</span></article>
+  <article class="sm-card"><span class="sm-label">سیستم‌عامل</span><strong class="sm-value" id="sm-os">--</strong><span class="sm-note">بر اساس اطلاعات مرورگر</span></article>
+  <article class="sm-card"><span class="sm-label">مرورگر</span><strong class="sm-value" id="sm-browser">--</strong><span class="sm-note">نام و نسخه در صورت دسترسی</span></article>
+  <article class="sm-card"><span class="sm-label">پردازنده</span><strong class="sm-value" id="sm-cores">--</strong><span class="sm-note">تعداد هسته‌های منطقی گزارش‌شده</span></article>
+  <article class="sm-card"><span class="sm-label">حافظه دستگاه</span><strong class="sm-value" id="sm-ram">--</strong><span class="sm-note">برآورد محدودشده توسط مرورگر، نه RAM دقیق</span></article>
+  <article class="sm-card"><span class="sm-label">گرافیک</span><strong class="sm-value" id="sm-gpu">در حال بررسی</strong><span class="sm-note" id="sm-gpu-note">نام گزارش‌شده توسط WebGL، در صورت اجازه مرورگر</span></article>
+  <article class="sm-card"><span class="sm-label">وضوح نمایشگر</span><strong class="sm-value" id="sm-screen">--</strong><span class="sm-note">ابعاد صفحه بر حسب پیکسل CSS</span></article>
+  <article class="sm-card"><span class="sm-label">فضای مرورگر</span><strong class="sm-value" id="sm-viewport">--</strong><span class="sm-note">ابعاد پنجره قابل‌مشاهده</span></article>
+  <article class="sm-card"><span class="sm-label">تراکم پیکسل</span><strong class="sm-value" id="sm-dpr">--</strong><span class="sm-note">Device Pixel Ratio</span></article>
+  <article class="sm-card"><span class="sm-label">اتصال اینترنت</span><strong class="sm-value" id="sm-network">--</strong><span class="sm-note" id="sm-network-note">نوع اتصال و تخمین مرورگر، در صورت پشتیبانی</span></article>
+  <article class="sm-card"><span class="sm-label">وضعیت اتصال</span><strong class="sm-value" id="sm-online">--</strong><span class="sm-note">وضعیت آنلاین بودن مرورگر</span></article>
   <article class="sm-card"><span class="sm-label">باتری</span><strong class="sm-value" id="sm-battery">--</strong><span class="sm-note" id="sm-battery-note">در صورت پشتیبانی مرورگر</span><div class="sm-bar"><i id="sm-battery-bar"></i></div></article>
-  <article class="sm-card"><span class="sm-label">اتصال اینترنت</span><strong class="sm-value" id="sm-network">--</strong><span class="sm-note" id="sm-network-note">نوع اتصال و تخمین سرعت اعلام‌شده مرورگر</span></article>
-  <article class="sm-card"><span class="sm-label">نمایشگر</span><strong class="sm-value" id="sm-screen">--</strong><span class="sm-note">ابعاد فضای نمایشگر در مرورگر</span></article>
-  <article class="sm-card"><span class="sm-label">گرافیک</span><strong class="sm-value" id="sm-gpu">در حال بررسی</strong><span class="sm-note" id="sm-gpu-note">اطلاعاتی که WebGL اجازه نمایش می‌دهد</span></article>
-  <article class="sm-card"><span class="sm-label">حافظه مصرفی همین تب</span><strong class="sm-value" id="sm-jsmem">--</strong><span class="sm-note">فقط حافظه جاوااسکریپت این تب، در مرورگرهای پشتیبانی‌شده</span></article>
-  <article class="sm-card sm-unavailable"><span class="sm-label">دمای CPU / GPU</span><strong class="sm-value">غیرقابل دسترسی</strong><span class="sm-note">مرورگر اجازه خواندن سنسور دمای سخت‌افزار را نمی‌دهد</span></article>
-  <article class="sm-card sm-unavailable"><span class="sm-label">سرعت فن</span><strong class="sm-value">غیرقابل دسترسی</strong><span class="sm-note">برای خواندن RPM فن، برنامه کمکی سیستم‌عامل لازم است</span></article>
-  <article class="sm-card sm-unavailable"><span class="sm-label">درصد استفاده CPU / GPU</span><strong class="sm-value">غیرقابل دسترسی</strong><span class="sm-note">سایت به آمار مصرف کل سیستم دسترسی مستقیم ندارد</span></article>
+  <article class="sm-card"><span class="sm-label">حافظه مصرفی همین تب</span><strong class="sm-value" id="sm-jsmem">--</strong><span class="sm-note">فقط حافظه جاوااسکریپت همین تب، در مرورگرهای پشتیبانی‌شده</span></article>
  </div>
  <div class="sm-actions"><button type="button" id="sm-refresh">↻ تازه‌سازی مشخصات</button><a class="sm-back" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'})">بازگشت به بالای سایت ↑</a></div>
- <div class="sm-disclaimer">نکته: این داشبورد روی گوشی و لپ‌تاپ با یک رابط مشترک کار می‌کند. FPS فقط نرخ نمایش همین صفحه است و معیار FPS بازی نیست. دما، دور فن و مصرف واقعی CPU/GPU از طریق یک وب‌سایت عادی قابل خواندن نیستند؛ برای نمایش آن‌ها به برنامه کمکی نصب‌شده و اتصال امن نیاز است.</div>
+ <div class="sm-disclaimer">بعضی مرورگرها برای حفظ حریم خصوصی، مدل دقیق دستگاه، مقدار واقعی RAM یا جزئیات گرافیک را مخفی می‌کنند؛ در این موارد اطلاعات تقریبی یا وضعیت «در دسترس نیست» نمایش داده می‌شود.</div>
 </section>
 
 <h2>📰 آخرین اخبار گیمینگ</h2>
@@ -440,7 +484,7 @@ function render(){
    : '<div class="mg-news-fallback" role="img" aria-label="لوگوی MANSOURI GAME"><span class="mg-fallback-mark">MG</span><b>MANSOURI GAME</b><small>GAMING NEWS</small></div>';
   const timestamp=dateValue(news.date);
   const dateText=timestamp?new Date(timestamp).toLocaleString('fa-IR'):'تاریخ در فید ثبت نشده';
-  return '<article class="card">'+image+'<div class="info"><span class="tag">'+(news.category==='PC'?'کامپیوتر 💻':'اندروید 📱')+'</span><h3>'+esc(news.title)+'</h3>'+(news.description?'<p class="desc">'+esc(news.description)+'</p>':'')+'<div class="meta">'+esc(dateText)+'</div></div></article>';
+  return '<article class="card">'+image+'<div class="info"><span class="tag">'+(news.category==='PC'?'کامپیوتر 💻':'اندروید 📱')+'</span><h3>'+esc(news.title)+'</h3>'+(news.description?'<p class="desc">'+esc(news.description)+'</p>':'')+'<div class="meta">'+esc(news.source||'منبع خبری')+' · '+esc(dateText)+'</div><a class="read" href="'+esc(news.link)+'" target="_blank" rel="noopener noreferrer">مطالعه خبر ←</a></div></article>';
  }).join('')+(list.length>visible.length?'<button class="btn load-more" type="button">نمایش خبرهای بیشتر ('+Math.min(list.length-visible.length,36)+' خبر دیگر)</button>':'');
  grid.querySelectorAll('img.thumb').forEach(img=>{
   img.addEventListener('error',()=>{
@@ -545,60 +589,51 @@ updateFableCountdown();setInterval(updateFableCountdown,1000);
 
 function smSet(id,value){const el=$(id);if(el)el.textContent=value}
 function smUpdateDevice(){
+ const ua=navigator.userAgent||'';
+ const platform=navigator.userAgentData?.platform||navigator.platform||'';
+ const mobile=navigator.userAgentData?.mobile??/Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+ smSet('sm-device',mobile?'موبایل / تبلت':'رایانه');
+ let os='نامشخص';
+ if(/Windows NT 10|Windows 10/i.test(ua))os='Windows 10 / 11';
+ else if(/Windows NT 6\.3/.test(ua))os='Windows 8.1';
+ else if(/Windows NT 6\.1/.test(ua))os='Windows 7';
+ else if(/Android/i.test(ua))os='Android';
+ else if(/iPhone|iPad|iPod/i.test(ua))os='iOS / iPadOS';
+ else if(/Mac OS X|Macintosh/i.test(ua))os='macOS';
+ else if(/Linux/i.test(ua)||/Linux/i.test(platform))os='Linux';
+ smSet('sm-os',os);
+ let browser='مرورگر ناشناس';
+ const match=ua.match(/(Edg|Edge|OPR|Chrome|CriOS|Firefox|FxiOS|Safari)\/([\d.]+)/);
+ if(match){const names={Edg:'Microsoft Edge',Edge:'Microsoft Edge',OPR:'Opera',Chrome:'Google Chrome',CriOS:'Chrome',Firefox:'Mozilla Firefox',FxiOS:'Firefox',Safari:'Safari'};browser=(names[match[1]]||match[1])+' '+match[2].split('.')[0]}
+ smSet('sm-browser',browser);
  const cores=navigator.hardwareConcurrency;
- smSet('sm-cores',cores?String(cores):'نامشخص');
+ smSet('sm-cores',cores?String(cores)+' هسته':'در دسترس نیست');
  const ram=navigator.deviceMemory;
  smSet('sm-ram',ram?('حدود '+ram+' GB'):'در دسترس نیست');
  smSet('sm-screen',(screen.width||0)+' × '+(screen.height||0));
+ smSet('sm-viewport',(innerWidth||0)+' × '+(innerHeight||0));
+ smSet('sm-dpr',(devicePixelRatio||1)+'×');
  const conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
- if(conn){
-  const type=conn.effectiveType||conn.type||'نامشخص';
-  smSet('sm-network',type.toUpperCase());
-  smSet('sm-network-note',conn.downlink?('سرعت تخمینی مرورگر: '+conn.downlink+' Mbps'+(conn.rtt?' · تأخیر '+conn.rtt+' ms':'')):'اطلاعات سرعت در دسترس نیست');
- }else{smSet('sm-network','نامشخص');smSet('sm-network-note','مرورگر این اطلاعات را ارائه نمی‌کند')}
+ if(conn){const type=conn.effectiveType||conn.type||'نامشخص';smSet('sm-network',String(type).toUpperCase());smSet('sm-network-note',conn.downlink?('سرعت تخمینی: '+conn.downlink+' Mbps'+(conn.rtt?' · تأخیر '+conn.rtt+' ms':'')):'جزئیات سرعت ارائه نشده')}
+ else{smSet('sm-network','نامشخص');smSet('sm-network-note','مرورگر این اطلاعات را ارائه نمی‌کند')}
+ smSet('sm-online',navigator.onLine?'آنلاین':'آفلاین');
  const mem=performance.memory;
- if(mem&&mem.usedJSHeapSize){smSet('sm-jsmem',(mem.usedJSHeapSize/1048576).toFixed(1)+' MB')}
- else smSet('sm-jsmem','پشتیبانی نمی‌شود');
+ smSet('sm-jsmem',mem&&mem.usedJSHeapSize?(mem.usedJSHeapSize/1048576).toFixed(1)+' MB':'پشتیبانی نمی‌شود');
  try{
-  const canvas=document.createElement('canvas');
-  const gl=canvas.getContext('webgl')||canvas.getContext('experimental-webgl');
-  if(gl){
-   const ext=gl.getExtension('WEBGL_debug_renderer_info');
-   const renderer=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'اطلاعات گرافیک محدود شده';
-   smSet('sm-gpu',String(renderer).replace(/^.*ANGLE \((.*)\).*$/,'$1').slice(0,55));
-   smSet('sm-gpu-note','نام گزارش‌شده توسط WebGL؛ ممکن است عمومی یا محدود باشد');
-   gl.getExtension('WEBGL_lose_context')?.loseContext();
-  }else{smSet('sm-gpu','در دسترس نیست')}
+  const canvas=document.createElement('canvas'),gl=canvas.getContext('webgl')||canvas.getContext('experimental-webgl');
+  if(gl){const ext=gl.getExtension('WEBGL_debug_renderer_info');const renderer=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'اطلاعات گرافیک محدود شده';smSet('sm-gpu',String(renderer).replace(/^.*ANGLE \((.*)\).*$/,'$1').slice(0,70));smSet('sm-gpu-note','نام گزارش‌شده توسط WebGL؛ ممکن است عمومی یا محدود باشد');gl.getExtension('WEBGL_lose_context')?.loseContext()}
+  else smSet('sm-gpu','در دسترس نیست');
  }catch(e){smSet('sm-gpu','محدود شده')}
- const battery=navigator.getBattery;
- if(battery){
-  battery.call(navigator).then(b=>{
-   const paint=()=>{const p=Math.round(b.level*100);smSet('sm-battery',p+'%');smSet('sm-battery-note',b.charging?'در حال شارژ': 'در حال استفاده از باتری');const bar=$('sm-battery-bar');if(bar)bar.style.width=p+'%'};
-   paint();b.addEventListener('levelchange',paint);b.addEventListener('chargingchange',paint);
-  }).catch(()=>{smSet('sm-battery','در دسترس نیست')});
- }else{smSet('sm-battery','پشتیبانی نمی‌شود');smSet('sm-battery-note','مرورگر اجازه دسترسی به وضعیت باتری را نمی‌دهد')}
+ if(navigator.getBattery){navigator.getBattery().then(b=>{const paint=()=>{const p=Math.round(b.level*100);smSet('sm-battery',p+'%');smSet('sm-battery-note',b.charging?'در حال شارژ':'در حال استفاده از باتری');const bar=$('sm-battery-bar');if(bar)bar.style.width=p+'%'};paint();b.addEventListener('levelchange',paint);b.addEventListener('chargingchange',paint)}).catch(()=>smSet('sm-battery','در دسترس نیست'))}
+ else{smSet('sm-battery','پشتیبانی نمی‌شود');smSet('sm-battery-note','این مرورگر وضعیت باتری را ارائه نمی‌کند')}
  smSet('sm-live-state','مشخصات به‌روز شد');
 }
-let smFpsActive=false;
-function smStartFps(){
- if(smFpsActive)return;smFpsActive=true;
- let frames=0,last=performance.now();
- function tick(now){
-  if(!smFpsActive)return;
-  frames++;
-  if(now-last>=1000){
-   const fps=Math.round(frames*1000/(now-last));
-   smSet('sm-fps',fps+' FPS');
-   const bar=$('sm-fps-bar');if(bar)bar.style.width=Math.min(100,fps/60*100)+'%';
-   frames=0;last=now;
-  }
-  requestAnimationFrame(tick);
- }
- requestAnimationFrame(tick);
-}
-
-if($("sm-refresh"))$("sm-refresh").addEventListener("click",smUpdateDevice);
-const smSection=$("system-monitor");if(smSection){const smObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){smUpdateDevice();smStartFps();smObserver.disconnect()}},{threshold:.15});smObserver.observe(smSection)}
+if($('sm-refresh'))$('sm-refresh').addEventListener('click',smUpdateDevice);
+window.addEventListener('online',()=>smSet('sm-online','آنلاین'));
+window.addEventListener('offline',()=>smSet('sm-online','آفلاین'));
+window.addEventListener('resize',()=>{smSet('sm-viewport',(innerWidth||0)+' × '+(innerHeight||0));smSet('sm-dpr',(devicePixelRatio||1)+'×')},{passive:true});
+const smSection=$('system-monitor');
+if(smSection){const smObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){smUpdateDevice();smObserver.disconnect()}},{threshold:.12});smObserver.observe(smSection)}
 finishFirstLoad();refreshNews();setInterval(refreshNews,20*60*1000);
 </script>
 </body></html>
