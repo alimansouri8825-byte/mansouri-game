@@ -207,10 +207,53 @@ header:before,header:after{width:360px;height:360px;top:-245px;filter:blur(8px)}
 
 /* ===== END MG SPORTS NEWS ===== */
 
-.mg-section-nav{max-width:1320px;margin:26px auto 8px;padding:0 18px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}.mg-section-nav .btn{min-width:190px;padding:14px 22px}.mg-section-nav .btn:not(.active){border-color:#28bfff55;background:linear-gradient(145deg,#132333,#17151d)}.mg-section-nav .btn.active{background:linear-gradient(145deg,#ff4563,#087acb);border-color:#55caff;box-shadow:0 5px 0 #063b69,0 10px 24px #168dff25}body[data-mg-view="sports"] .feature-wrap,body[data-mg-view="sports"] .popular-section,body[data-mg-view="sports"] .upcoming-section,body[data-mg-view="sports"] main{display:none!important}body[data-mg-view="gaming"] #sports-news{display:none!important}@media(max-width:600px){.mg-section-nav{padding:0 13px}.mg-section-nav .btn{flex:1;min-width:0}}</style></head>
+.mg-section-nav{max-width:1320px;margin:26px auto 8px;padding:0 18px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}.mg-section-nav .btn{min-width:190px;padding:14px 22px}.mg-section-nav .btn:not(.active){border-color:#28bfff55;background:linear-gradient(145deg,#132333,#17151d)}.mg-section-nav .btn.active{background:linear-gradient(145deg,#ff4563,#087acb);border-color:#55caff;box-shadow:0 5px 0 #063b69,0 10px 24px #168dff25}body[data-mg-view="sports"] .feature-wrap,body[data-mg-view="sports"] .popular-section,body[data-mg-view="sports"] .upcoming-section,body[data-mg-view="sports"] main{display:none!important}body[data-mg-view="gaming"] #sports-news{display:none!important}@media(max-width:600px){.mg-section-nav{padding:0 13px}.mg-section-nav .btn{flex:1;min-width:0}}
+/* ===== MG VISUAL IMAGE PACK ===== */
+.hero{
+ background-image:
+ linear-gradient(90deg,rgba(5,7,15,.88),rgba(7,8,17,.60) 48%,rgba(5,7,15,.88)),
+ url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=2000&q=88'),
+ radial-gradient(ellipse at 50% 45%,#ff245b22,transparent 42%),
+ linear-gradient(125deg,#100711,#0b1020 52%,#100917);
+ background-size:cover;background-position:center 42%;
+}
+.hero h1{font-size:clamp(30px,5vw,52px);text-shadow:0 3px 0 #650d2a,0 0 24px #ff315c88,0 0 50px #28c8ff55}
+.hero p{max-width:760px;text-shadow:0 2px 10px #000}
+.mg-visual-gallery{max-width:1320px;margin:26px auto 34px;padding:0 18px;display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:15px}
+.mg-visual-tile{position:relative;min-height:190px;overflow:hidden;border:1px solid #ffffff24;border-radius:20px;background:#111;box-shadow:0 18px 38px #0008,inset 0 1px #ffffff22;isolation:isolate}
+.mg-visual-tile:before{content:"";position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;transition:transform .65s,filter .65s;filter:saturate(1.2) contrast(1.08)}
+.mg-visual-tile:hover:before{transform:scale(1.09);filter:saturate(1.45) contrast(1.12)}
+.mg-visual-tile:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#05060bf2 0%,#05060b35 75%),linear-gradient(115deg,#ff315c20,#168dff20)}
+.mg-visual-tile:nth-child(1):before{background-image:url('https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1100&q=85')}
+.mg-visual-tile:nth-child(2):before{background-image:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=85')}
+.mg-visual-tile:nth-child(3):before{background-image:url('https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=900&q=85')}
+.mg-visual-copy{position:absolute;right:18px;bottom:17px;left:16px}
+.mg-visual-copy span{display:inline-block;color:#78dfff;font-size:10px;font-weight:900;letter-spacing:2px;margin-bottom:7px}
+.mg-visual-copy b{display:block;color:white;font-size:18px;text-shadow:0 2px 12px #000;line-height:1.6}
+.popular-card{isolation:isolate;min-height:155px;justify-content:flex-end;padding:18px;background:linear-gradient(0deg,#070811f2,#07081155),linear-gradient(135deg,#251126,#101626)}
+.popular-card:before{content:"";position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;opacity:.72;transition:transform .6s}
+.popular-card:hover:before{transform:scale(1.08)}
+.popular-card:nth-child(1):before{background-image:url('https://images.unsplash.com/photo-1603481546238-487240415921?auto=format&fit=crop&w=700&q=80')}
+.popular-card:nth-child(2):before{background-image:url('https://images.unsplash.com/photo-1587573089734-09cb69c0f2c5?auto=format&fit=crop&w=700&q=80')}
+.popular-card:nth-child(3):before{background-image:url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=80')}
+.popular-card:nth-child(4):before{background-image:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=80')}
+.popular-card b,.popular-card span,.popular-card small{position:relative;text-shadow:0 2px 9px #000}
+.upcoming-art{height:145px;background-size:cover;background-position:center;position:relative;isolation:isolate;overflow:hidden}
+.upcoming-art:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#080811bb,#08081122)}
+.art-one{background-image:url('https://images.unsplash.com/photo-1603481546238-487240415921?auto=format&fit=crop&w=900&q=85')}
+.art-two{background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=85')}
+.art-three{background-image:url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=85')}
+@media(max-width:760px){.mg-visual-gallery{grid-template-columns:1fr 1fr;padding:0 13px}.mg-visual-tile:first-child{grid-column:1/-1;min-height:205px}.mg-visual-tile{min-height:150px}}
+@media(max-width:420px){.mg-visual-gallery{grid-template-columns:1fr}.mg-visual-tile:first-child{grid-column:auto}}
+
+</style></head>
 <body class="booting"><div id="loading-screen"><div class="loader-orbit"></div><div class="loader-orbit orbit-two"></div><div class="loader-core"><div class="logo loader-logo"><span class="mg-mark">MG</span><span class="brand-name">MANSOURI GAME</span></div><div class="loader-caption">در حال آماده‌سازی دنیای بازی‌ها...</div><div class="loader-percent" id="loader-percent">۰٪</div><div class="loader-track"><div id="loader-fill"></div></div><div class="loader-state" id="loader-state">در حال اتصال به منابع خبری</div></div></div>
 <header><div class="logo"><span class="mg-mark">MG</span><span class="brand-name">MANSOURI GAME</span></div><div class="sub">اخبار فارسی بازی • PC & ANDROID</div></header>
-<section class="hero"><div class="hero-kicker">WELCOME TO THE GAMEVERSE</div><h1>دنیای بازی، همیشه به‌روز!</h1><p>خبرهای تازه، بازی‌های محبوب و تاریخ انتشار بازی‌های آینده<br>همه در یک پایگاه گیمینگ</p><div class="hero-actions"><a href="#featured" class="hero-link">اخبار ویژه</a><a href="#upcoming" class="hero-link ghost">بازی‌های آینده</a></div><div class="hero-orb"></div></section><section id="featured" class="feature-wrap"><div class="section-head"><span>FEATURED NEWS</span><b>اخبار ویژه</b></div><div id="featured-slider" class="featured-slider"><div class="feature-placeholder">در حال آماده‌سازی اخبار ویژه…</div></div></section>
+<section class="hero"><div class="hero-kicker">WELCOME TO THE GAMEVERSE</div><h1>دنیای بازی، همیشه به‌روز!</h1><p>خبرهای تازه، بازی‌های محبوب و تاریخ انتشار بازی‌های آینده<br>همه در یک پایگاه گیمینگ</p><div class="hero-actions"><a href="#featured" class="hero-link">اخبار ویژه</a><a href="#upcoming" class="hero-link ghost">بازی‌های آینده</a></div><div class="hero-orb"></div></section><section class="mg-visual-gallery" aria-label="گالری تصاویر گیمینگ">
+ <article class="mg-visual-tile"><div class="mg-visual-copy"><span>ULTIMATE GAMING WORLD</span><b>وارد دنیای هیجان‌انگیز بازی‌ها شو</b></div></article>
+ <article class="mg-visual-tile"><div class="mg-visual-copy"><span>ESPORTS</span><b>دنیای رقابت و هیجان</b></div></article>
+ <article class="mg-visual-tile"><div class="mg-visual-copy"><span>GAMING GEAR</span><b>تجهیزات و دنیای گیم</b></div></article>
+</section><section id="featured" class="feature-wrap"><div class="section-head"><span>FEATURED NEWS</span><b>اخبار ویژه</b></div><div id="featured-slider" class="featured-slider"><div class="feature-placeholder">در حال آماده‌سازی اخبار ویژه…</div></div></section>
 <main>
 <section class="popular-section"><div class="section-head"><span>POPULAR GAMES</span><b>بازی‌های محبوب</b></div><div class="popular-grid"><div class="popular-card"><span>01</span><b>GTA V</b><small>OPEN WORLD</small></div><div class="popular-card"><span>02</span><b>Minecraft</b><small>SANDBOX</small></div><div class="popular-card"><span>03</span><b>EA SPORTS FC</b><small>SPORTS</small></div><div class="popular-card"><span>04</span><b>Call of Duty</b><small>ACTION</small></div></div></section>
 <section id="upcoming" class="upcoming-section"><div class="section-head"><span>UPCOMING GAMES</span><b>بازی‌های آینده</b></div><div class="upcoming-grid"><div class="upcoming-card"><div class="upcoming-art art-one">GTA VI</div><h3>Grand Theft Auto VI</h3><p>عرضه جهانی: ۱۹ نوامبر ۲۰۲۶</p><strong class="release-status released">● منتشر شده</strong></div><div class="upcoming-card"><div class="upcoming-art art-two">THE WITCHER</div><h3>The Witcher 4</h3><p>پنجره انتشار اعلام‌شده: سال ۲۰۲۸</p><strong class="release-status">● در انتظار تاریخ دقیق</strong></div><div class="upcoming-card"><div class="upcoming-art art-three">FABLE</div><h3>Fable</h3><p>تاریخ انتشار: ۲۳ فوریه ۲۰۲۷</p><div class="release-countdown" id="fable-countdown" aria-live="polite"><div><b id="fable-days">--</b><span>روز</span></div><div><b id="fable-hours">--</b><span>ساعت</span></div><div><b id="fable-minutes">--</b><span>دقیقه</span></div><div><b id="fable-seconds">--</b><span>ثانیه</span></div></div></div></div></section>
