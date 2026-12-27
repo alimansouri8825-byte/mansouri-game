@@ -474,9 +474,27 @@ main>h2,.sm-head h2{color:#fff;text-shadow:0 0 20px #ff315c45,0 0 24px #29f59a20
 @media(max-width:480px){.loader-core{width:min(90vw,410px);padding:26px 20px 24px;border-radius:25px}.loader-core .logo.loader-logo{min-height:112px}.loader-core .mg-mark{width:108px;height:108px}.loader-edition{font-size:8px;letter-spacing:2.2px}.loader-caption{font-size:12px;margin-top:18px}}
 @media(prefers-reduced-motion:reduce){#loading-screen:before,#loading-screen:after,.loader-core .mg-mark,.loader-state:before{animation:none!important}}
 
+
+/* Lightweight rendering mode: same layout and features, fewer GPU-heavy effects on older devices. */
+.mg-symbol{display:block;width:100%;height:100%}
+.mg-fallback-mark{padding:7px}
+.mg-fallback-mark .mg-symbol{width:100%;height:100%}
+body.mg-lite:after{animation:none!important;opacity:.08!important}
+body.mg-lite .mg-reveal{opacity:1!important;transform:none!important;transition:none!important}
+body.mg-lite .mg-cursor-halo{display:none!important}
+body.mg-lite header,body.mg-lite .loader-core,body.mg-lite .card,body.mg-lite .popular-card,body.mg-lite .upcoming-card,body.mg-lite .status,body.mg-lite .sm-card,body.mg-lite .system-launch-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.mg-lite header:before,body.mg-lite header:after,body.mg-lite .popular-card:after{filter:none!important}
+body.mg-lite .loader-core{transform:none!important;box-shadow:0 12px 35px #0009!important}
+body.mg-lite #loading-screen:before,body.mg-lite #loading-screen:after,body.mg-lite .loader-orbit,body.mg-lite .hero-orb,body.mg-lite .mg-visual-tile:before,body.mg-lite .mg-reveal.mg-inview .section-head:after{animation:none!important}
+body.mg-lite .card,body.mg-lite .popular-card,body.mg-lite .upcoming-card{transition:border-color .15s ease!important;box-shadow:0 8px 18px #0005!important;backface-visibility:visible!important}
+body.mg-lite .card:hover,body.mg-lite .popular-card:hover,body.mg-lite .upcoming-card:hover{transform:none!important;box-shadow:0 8px 18px #0005!important}
+body.mg-lite .card:after{display:none}
+body.mg-lite .mg-visual-gallery,body.mg-lite .system-launch,body.mg-lite .feature-wrap,body.mg-lite .popular-section,body.mg-lite .upcoming-section,body.mg-lite #system-monitor{content-visibility:auto;contain-intrinsic-size:auto 420px}
+body.mg-lite .card{content-visibility:auto;contain-intrinsic-size:auto 390px}
+
 </style></head>
-<body class="booting"><div id="loading-screen"><div class="loader-orbit"></div><div class="loader-orbit orbit-two"></div><div class="loader-core"><div class="logo loader-logo"><span class="mg-mark" aria-label="نماد MANSOURI GAME"><svg class="mg-symbol" viewBox="0 0 100 100" role="img" aria-label="نماد اختصاصی MANSOURI GAME" xmlns="http://www.w3.org/2000/svg"><path d="M17 25 35 12 49 25 34 41 23 60 41 82" fill="none" stroke="#ff315c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="m83 25-18-13-14 13 15 16 11 19-18 22" fill="none" stroke="#27f59a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="m50 17 10 10-10 10-10-10 10-10Z" fill="#40d9ff"/><path d="m50 34 17 16-17 17-17-17 17-16Z" fill="none" stroke="#b65cff" stroke-width="5" stroke-linejoin="round"/><path d="m50 43 8 7-8 8-8-8 8-7Z" fill="#fff"/><path d="M50 68v12" stroke="#ff315c" stroke-width="6" stroke-linecap="round"/></svg></span></div><div class="loader-brand">MANSOURI <span>GAME</span></div><div class="loader-edition">NEXT-GEN GAMING EXPERIENCE</div><div class="loader-caption">در حال آماده‌سازی دنیای بازی‌ها...</div><div class="loader-percent" id="loader-percent">۰٪</div><div class="loader-track"><div id="loader-fill"></div></div><div class="loader-state" id="loader-state">در حال اتصال به منابع خبری</div></div></div>
-<header id="top"><div class="logo"><span class="mg-mark" aria-label="نماد MANSOURI GAME"><svg class="mg-symbol" viewBox="0 0 100 100" role="img" aria-label="نماد اختصاصی MANSOURI GAME" xmlns="http://www.w3.org/2000/svg"><path d="M17 25 35 12 49 25 34 41 23 60 41 82" fill="none" stroke="#ff315c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="m83 25-18-13-14 13 15 16 11 19-18 22" fill="none" stroke="#27f59a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="m50 17 10 10-10 10-10-10 10-10Z" fill="#40d9ff"/><path d="m50 34 17 16-17 17-17-17 17-16Z" fill="none" stroke="#b65cff" stroke-width="5" stroke-linejoin="round"/><path d="m50 43 8 7-8 8-8-8 8-7Z" fill="#fff"/><path d="M50 68v12" stroke="#ff315c" stroke-width="6" stroke-linecap="round"/></svg></span></div><div class="sub">اخبار فارسی بازی • PC & ANDROID</div></header>
+<body class="booting"><div id="loading-screen"><div class="loader-orbit"></div><div class="loader-orbit orbit-two"></div><div class="loader-core"><div class="logo loader-logo"><span class="mg-mark" aria-label="نشان اختصاصی MANSOURI GAME"><svg class="mg-symbol" viewBox="0 0 100 100" role="img" aria-label="نشان اختصاصی MANSOURI GAME" xmlns="http://www.w3.org/2000/svg"><path d="M50 5 88 24v29c0 20-14 34-38 42C26 87 12 73 12 53V24L50 5Z" fill="#080d18" stroke="#38d7ff" stroke-width="4" stroke-linejoin="round"/><path d="M25 69V31l17 20 8-10 8 10 17-20v38" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="square" stroke-linejoin="round"/><path d="m50 13 7 7-7 7-7-7 7-7Z" fill="#ff315c"/><path d="M68 57h8v12H64" fill="none" stroke="#ff315c" stroke-width="5" stroke-linecap="square" stroke-linejoin="round"/></svg></span></div><div class="loader-brand">MANSOURI <span>GAME</span></div><div class="loader-edition">NEXT-GEN GAMING EXPERIENCE</div><div class="loader-caption">در حال آماده‌سازی دنیای بازی‌ها...</div><div class="loader-percent" id="loader-percent">۰٪</div><div class="loader-track"><div id="loader-fill"></div></div><div class="loader-state" id="loader-state">در حال اتصال به منابع خبری</div></div></div>
+<header id="top"><div class="logo"><span class="mg-mark" aria-label="نشان اختصاصی MANSOURI GAME"><svg class="mg-symbol" viewBox="0 0 100 100" role="img" aria-label="نشان اختصاصی MANSOURI GAME" xmlns="http://www.w3.org/2000/svg"><path d="M50 5 88 24v29c0 20-14 34-38 42C26 87 12 73 12 53V24L50 5Z" fill="#080d18" stroke="#38d7ff" stroke-width="4" stroke-linejoin="round"/><path d="M25 69V31l17 20 8-10 8 10 17-20v38" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="square" stroke-linejoin="round"/><path d="m50 13 7 7-7 7-7-7 7-7Z" fill="#ff315c"/><path d="M68 57h8v12H64" fill="none" stroke="#ff315c" stroke-width="5" stroke-linecap="square" stroke-linejoin="round"/></svg></span></div><div class="sub">اخبار فارسی بازی • PC & ANDROID</div></header>
 <section class="hero"><div class="hero-kicker">WELCOME TO THE GAMEVERSE</div><h1>دنیای بازی، همیشه به‌روز!</h1><p>خبرهای تازه، بازی‌های محبوب و تاریخ انتشار بازی‌های آینده<br>همه در یک پایگاه گیمینگ</p><div class="hero-actions"><a href="#featured" class="hero-link">اخبار ویژه</a><a href="#upcoming" class="hero-link ghost">بازی‌های آینده</a><a href="#system-monitor" class="hero-link ghost">تب مشخصات سیستم</a></div><div class="hero-orb"></div></section><section class="mg-visual-gallery" aria-label="گالری تصاویر گیمینگ">
  <article class="mg-visual-tile"><div class="mg-visual-copy"><span>ULTIMATE GAMING WORLD</span><b>وارد دنیای هیجان‌انگیز بازی‌ها شو</b></div></article>
  <article class="mg-visual-tile"><div class="mg-visual-copy"><span>ESPORTS</span><b>دنیای رقابت و هیجان</b></div></article>
@@ -653,7 +671,7 @@ function render(){
  grid.innerHTML=visible.map(news=>{
   const image=news.image
    ? '<img class="thumb" src="'+esc(news.image)+'" alt="'+esc(news.title)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
-   : '<div class="mg-news-fallback" role="img" aria-label="لوگوی MANSOURI GAME"><span class="mg-fallback-mark">MG</span><b>MANSOURI GAME</b><small>GAMING NEWS</small></div>';
+   : '<div class="mg-news-fallback" role="img" aria-label="لوگوی MANSOURI GAME"><span class="mg-fallback-mark" aria-hidden="true"><svg class="mg-symbol" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 5 88 24v29c0 20-14 34-38 42C26 87 12 73 12 53V24L50 5Z" fill="#080d18" stroke="#38d7ff" stroke-width="4"/><path d="M25 69V31l17 20 8-10 8 10 17-20v38" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><path d="m50 13 7 7-7 7-7-7 7-7Z" fill="#ff315c"/><path d="M68 57h8v12H64" fill="none" stroke="#ff315c" stroke-width="5"/></svg></span><b>MANSOURI GAME</b><small>GAMING NEWS</small></div>';
   const timestamp=dateValue(news.date);
   const dateText=timestamp?new Date(timestamp).toLocaleString('fa-IR'):'تاریخ در فید ثبت نشده';
   return '<article class="card">'+image+'<div class="info"><span class="tag">'+(news.category==='PC'?'کامپیوتر 💻':'اندروید 📱')+'</span><h3>'+esc(news.title)+'</h3>'+(news.description?'<p class="desc">'+esc(news.description)+'</p>':'')+'<div class="meta">'+esc(news.source||'منبع خبری')+' · '+esc(dateText)+'</div><a class="read" href="'+esc(news.link)+'" target="_blank" rel="noopener noreferrer">مطالعه خبر ←</a></div></article>';
@@ -664,7 +682,7 @@ function render(){
    fallback.className='mg-news-fallback';
    fallback.setAttribute('role','img');
    fallback.setAttribute('aria-label','لوگوی MANSOURI GAME');
-   fallback.innerHTML='<span class="mg-fallback-mark">MG</span><b>MANSOURI GAME</b><small>GAMING NEWS</small>';
+   fallback.innerHTML='<span class="mg-fallback-mark" aria-hidden="true"><svg class="mg-symbol" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 5 88 24v29c0 20-14 34-38 42C26 87 12 73 12 53V24L50 5Z" fill="#080d18" stroke="#38d7ff" stroke-width="4"/><path d="M25 69V31l17 20 8-10 8 10 17-20v38" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><path d="m50 13 7 7-7 7-7-7 7-7Z" fill="#ff315c"/><path d="M68 57h8v12H64" fill="none" stroke="#ff315c" stroke-width="5"/></svg></span><b>MANSOURI GAME</b><small>GAMING NEWS</small>';
    img.replaceWith(fallback);
   },{once:true});
  });
@@ -810,9 +828,13 @@ finishFirstLoad();refreshNews();setInterval(refreshNews,20*60*1000);
 </script>
 
 <script>
-/* MANSOURI GAME visual interactions: decorative only; existing site features remain untouched. */
+/* Adaptive performance + existing navigation; visual features and content remain unchanged. */
 (function(){
  const body=document.body,drawer=document.getElementById('mg-drawer'),toggle=document.getElementById('mg-menu-toggle'),shade=document.getElementById('mg-menu-shade'),close=document.getElementById('mg-menu-close');
+ const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const cores=Number(navigator.hardwareConcurrency||0),ram=Number(navigator.deviceMemory||0);
+ const saveData=!!(navigator.connection&&navigator.connection.saveData);
+ if(reduceMotion||saveData||(cores>0&&cores<=4)||(ram>0&&ram<=4))body.classList.add('mg-lite');
  function syncSystemTab(){body.classList.toggle('system-tab',location.hash==='#system-monitor');}
  window.addEventListener('hashchange',syncSystemTab);syncSystemTab();
  function setMenu(open){
@@ -828,20 +850,10 @@ finishFirstLoad();refreshNews();setInterval(refreshNews,20*60*1000);
  drawer?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&body.classList.contains('mg-menu-open'))setMenu(false)});
  const revealTargets=document.querySelectorAll('.hero,.mg-visual-gallery,.system-launch,.feature-wrap,.popular-section,.upcoming-section,#system-monitor,main>h2,.toolbar,#status,#grid,.foot');
- if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ if(!body.classList.contains('mg-lite')&&'IntersectionObserver' in window){
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('mg-inview');observer.unobserve(entry.target)}}),{threshold:0,rootMargin:'0px 0px -35px 0px'});
   revealTargets.forEach(el=>{el.classList.add('mg-reveal');observer.observe(el)});
  }else revealTargets.forEach(el=>el.classList.add('mg-inview'));
- if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
-  const halo=document.createElement('div');halo.className='mg-cursor-halo';document.body.appendChild(halo);document.body.classList.add('mg-cursor-active');
-  let scheduled=false,lastX=0,lastY=0;
-  document.addEventListener('pointermove',e=>{lastX=e.clientX;lastY=e.clientY;if(!scheduled){scheduled=true;requestAnimationFrame(()=>{halo.style.left=lastX+'px';halo.style.top=lastY+'px';scheduled=false})}},{passive:true});
-  document.querySelectorAll('.popular-card,.upcoming-card').forEach(card=>{
-   card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.transform='perspective(850px) rotateX('+((.5-y)*7)+'deg) rotateY('+((x-.5)*9)+'deg) translateY(-5px)'},{passive:true});
-   card.addEventListener('pointerleave',()=>{card.style.transform=''},{passive:true});
-  });
- }
-})();
-</script>
+})();</script>
 
 </body></html>
