@@ -154,6 +154,36 @@ header:before,header:after{width:360px;height:360px;top:-245px;filter:blur(8px)}
 @media(prefers-reduced-motion:reduce){.upcoming-art:after{animation:none}}
 /* ===== END MG CINEMATIC VISUAL UPGRADE ===== */
 
+
+/* ===== MG FOOTBALL + STREAM HUB ===== */
+.mg-hub{max-width:1320px;margin:42px auto;padding:0 18px}
+.hub-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.hub-heading .section-head{margin:0}
+.hub-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #28c8ff55;border-radius:30px;background:#168dff13;color:#8ce3ff;font-size:11px}
+.hub-chip:before{content:"";width:7px;height:7px;border-radius:50%;background:#ffb84d;box-shadow:0 0 12px #ffb84d}
+.football-shell{border:1px solid #28c8ff44;border-radius:22px;padding:20px;background:linear-gradient(145deg,#111a2aee,#100d19f2);box-shadow:0 22px 55px #0007,0 0 30px #168dff12}
+.football-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+.football-tab{border:1px solid #ffffff20;background:#ffffff08;color:#d9eafa;border-radius:10px;padding:10px 14px;font:inherit;font-size:12px}
+.football-tab.active{background:linear-gradient(120deg,#ff4563,#126fc1);border-color:#6edbff;color:#fff}
+.football-table-wrap{overflow:auto;border:1px solid #ffffff16;border-radius:14px}
+.football-table{width:100%;border-collapse:collapse;min-width:670px;font-size:12px;text-align:center}
+.football-table th{padding:13px 10px;background:#168dff18;color:#8bdfff;white-space:nowrap}
+.football-table td{padding:12px 10px;border-top:1px solid #ffffff10;color:#e4e9f4}
+.football-empty{padding:25px!important;color:#b9c9d9!important;line-height:2}
+.football-team{display:flex;align-items:center;gap:9px;text-align:right;white-space:nowrap;font-weight:bold}
+.football-team img{width:27px;height:27px;object-fit:contain}
+.football-note{margin-top:14px;padding:13px 15px;border:1px solid #ffbd5b44;border-radius:12px;background:#ffbd5b0b;color:#e8d6b7;font-size:12px;line-height:2}
+.football-fixtures{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px;margin-top:16px}
+.fixture-empty,.fixture-card{padding:18px;border:1px solid #ffffff16;border-radius:15px;background:linear-gradient(145deg,#1b1b2b,#0c101b);text-align:center;color:#c7d4e5;font-size:12px;line-height:2}
+.stream-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stream-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;min-height:180px;padding:21px;border:1px solid #ffffff1b;border-radius:20px;background:linear-gradient(145deg,#1c1c2b,#0b0d16);text-decoration:none;color:#fff;box-shadow:0 18px 35px #0006;transition:.25s}
+.stream-card:hover{transform:translateY(-6px);border-color:#28c8ff77;box-shadow:0 25px 45px #0008,0 0 25px #168dff22}
+.stream-icon{display:grid;place-items:center;width:47px;height:47px;border-radius:14px;background:#ffffff12;font-size:20px;font-weight:900}
+.stream-card b{font-size:17px}.stream-card small{color:#b8c5d6;line-height:1.9}.stream-card em{margin-top:auto;color:#80dcff;font-size:12px;font-style:normal}
+.stream-youtube .stream-icon{background:#ff003322;color:#ff6b7b}.stream-twitch .stream-icon{background:#9147ff26;color:#c29aff}.stream-kick .stream-icon{background:#53fc1820;color:#9cff85}
+@media(max-width:700px){.stream-grid{grid-template-columns:1fr}.mg-hub{padding:0 13px}.football-shell{padding:14px}.hub-heading{align-items:flex-start}}
+/* ===== END MG FOOTBALL + STREAM HUB ===== */
+
 </style></head>
 <body class="booting"><div id="loading-screen"><div class="loader-orbit"></div><div class="loader-orbit orbit-two"></div><div class="loader-core"><div class="logo loader-logo"><span class="mg-mark">MG</span><span class="brand-name">MANSOURI GAME</span></div><div class="loader-caption">در حال آماده‌سازی دنیای بازی‌ها...</div><div class="loader-percent" id="loader-percent">۰٪</div><div class="loader-track"><div id="loader-fill"></div></div><div class="loader-state" id="loader-state">در حال اتصال به منابع خبری</div></div></div>
 <header><div class="logo"><span class="mg-mark">MG</span><span class="brand-name">MANSOURI GAME</span></div><div class="sub">اخبار فارسی بازی • PC & ANDROID</div></header>
@@ -161,6 +191,26 @@ header:before,header:after{width:360px;height:360px;top:-245px;filter:blur(8px)}
 <main>
 <section class="popular-section"><div class="section-head"><span>POPULAR GAMES</span><b>بازی‌های محبوب</b></div><div class="popular-grid"><div class="popular-card"><span>01</span><b>GTA V</b><small>OPEN WORLD</small></div><div class="popular-card"><span>02</span><b>Minecraft</b><small>SANDBOX</small></div><div class="popular-card"><span>03</span><b>EA SPORTS FC</b><small>SPORTS</small></div><div class="popular-card"><span>04</span><b>Call of Duty</b><small>ACTION</small></div></div></section>
 <section id="upcoming" class="upcoming-section"><div class="section-head"><span>UPCOMING GAMES</span><b>بازی‌های آینده</b></div><div class="upcoming-grid"><div class="upcoming-card"><div class="upcoming-art art-one">GTA VI</div><h3>Grand Theft Auto VI</h3><p>عرضه جهانی: ۱۹ نوامبر ۲۰۲۶</p><strong class="release-status released">● منتشر شده</strong></div><div class="upcoming-card"><div class="upcoming-art art-two">THE WITCHER</div><h3>The Witcher 4</h3><p>پنجره انتشار اعلام‌شده: سال ۲۰۲۸</p><strong class="release-status">● در انتظار تاریخ دقیق</strong></div><div class="upcoming-card"><div class="upcoming-art art-three">FABLE</div><h3>Fable</h3><p>تاریخ انتشار: ۲۳ فوریه ۲۰۲۷</p><div class="release-countdown" id="fable-countdown" aria-live="polite"><div><b id="fable-days">--</b><span>روز</span></div><div><b id="fable-hours">--</b><span>ساعت</span></div><div><b id="fable-minutes">--</b><span>دقیقه</span></div><div><b id="fable-seconds">--</b><span>ثانیه</span></div></div></div></div></section>
+
+<section id="football-center" class="mg-hub">
+ <div class="hub-heading"><div class="section-head"><span>MG FOOTBALL CENTER</span><b>مرکز فوتبال • لیگ برتر خلیج فارس</b></div><span class="hub-chip">اتصال داده زنده در انتظار راه‌اندازی</span></div>
+ <div class="football-shell">
+  <div class="football-tabs"><button class="football-tab active" type="button">جدول لیگ</button><button class="football-tab" type="button">بازی‌های پیش‌رو</button><button class="football-tab" type="button">تحلیل عملکرد</button></div>
+  <div class="football-table-wrap"><table class="football-table"><thead><tr><th>#</th><th style="text-align:right">تیم</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>تفاضل</th><th>امتیاز</th></tr></thead><tbody id="mg-football-standings"><tr><td colspan="8" class="football-empty">جدول رسمی پس از اتصال منبع داده معتبر اینجا نمایش داده می‌شود؛ لوگوی هر تیم نیز کنار نامش قرار می‌گیرد.</td></tr></tbody></table></div>
+  <div class="football-fixtures" id="mg-football-fixtures"><div class="fixture-empty">📅 برنامه بازی‌های پیش‌رو پس از اتصال منبع مسابقات نمایش داده می‌شود.</div><div class="fixture-empty">⚽ نتایج زنده و وضعیت مسابقات در همین بخش قرار می‌گیرند.</div></div>
+  <div class="football-note">برای نمایش جدول، لوگوها، مسابقات زنده و تحلیل آماری معتبر، باید سرویس داده فوتبال به یک واسط امن سمت سرور متصل شود. این نسخه عمداً نتیجه، جدول یا درصد ساختگی نشان نمی‌دهد. پس از اتصال، تحلیل عملکرد بر اساس فرم اخیر، میزبانی، گل‌ها و آمار تیم‌ها محاسبه خواهد شد.</div>
+ </div>
+</section>
+<section id="stream-hub" class="mg-hub">
+ <div class="hub-heading"><div class="section-head"><span>MG STREAM HUB</span><b>پخش زنده دنیای گیمینگ</b></div><span class="hub-chip">YouTube • Twitch • Kick</span></div>
+ <div class="stream-grid">
+  <a class="stream-card stream-youtube" href="https://www.youtube.com/gaming" target="_blank" rel="noopener noreferrer"><span class="stream-icon">▶</span><b>YouTube Gaming</b><small>استریم‌ها و پخش‌های زنده دنیای بازی در یوتیوب</small><em>مشاهده استریم‌ها ←</em></a>
+  <a class="stream-card stream-twitch" href="https://www.twitch.tv/directory" target="_blank" rel="noopener noreferrer"><span class="stream-icon">▣</span><b>Twitch</b><small>کاوش کانال‌ها، دسته‌بندی‌ها و پخش‌های زنده توییچ</small><em>مشاهده استریم‌ها ←</em></a>
+  <a class="stream-card stream-kick" href="https://kick.com/" target="_blank" rel="noopener noreferrer"><span class="stream-icon">K</span><b>Kick</b><small>ورود به دنیای استریم و کانال‌های زنده کیک</small><em>مشاهده استریم‌ها ←</em></a>
+ </div>
+ <p class="small">این بخش به صفحات رسمی پلتفرم‌ها وصل است. نمایش مستقیم ویدئو داخل سایت، پس از انتخاب کانال‌های مشخص و بررسی اجازهٔ Embed هر پلتفرم اضافه می‌شود.</p>
+</section>
+
 <h2>📰 آخرین اخبار گیمینگ</h2>
 <div class="toolbar"><input id="search" type="search" placeholder="🔍 جست‌وجوی عنوان یا خبر..." autocomplete="off"><button id="refresh" class="btn primary">⟳ بروزرسانی خبرها</button></div>
 <div class="toolbar" id="filters"><button class="btn active" data-filter="all">همه</button><button class="btn" data-filter="PC">کامپیوتر 💻</button><button class="btn" data-filter="Android">اندروید 📱</button></div>
@@ -168,7 +218,7 @@ header:before,header:after{width:360px;height:360px;top:-245px;filter:blur(8px)}
 <div id="grid" class="grid"><div class="empty">در حال دریافت خبرها…</div></div>
 <p class="small">خبرها و تصاویر از فیدهای رسانه‌های فارسی‌زبان دریافت می‌شوند. برای خواندن متن کامل، وارد وب‌سایت منبع شوید. نمایش تصویر به وجود تصویر در فید و در دسترس بودن سرور تصویر بستگی دارد.</p>
 </main>
-<footer class="foot"><strong style="color:#ff5966">MANSOURI GAME</strong><br>مجله اخبار بازی‌های کامپیوتر و اندروید</footer>
+<footer class="foot"><strong style="color:#ff5966">MANSOURI GAME</strong><br>مجله اخبار بازی‌های کامپیوتر و اندروید • MG FOOTBALL CENTER • MG STREAM HUB</footer>
 <script>
 'use strict';
 const FEEDS=[
