@@ -303,9 +303,134 @@ header{position:relative;z-index:5;backdrop-filter:blur(18px);border-bottom-colo
 @media(max-width:700px){.hero{min-height:340px;padding:60px 15px}.mg-visual-gallery{padding:0 13px;gap:11px}.mg-visual-tile{min-height:145px}.popular-art-img{height:100px}.sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sm-card{padding:13px}.sm-value{font-size:17px}.thumb,.noimg,.mg-news-fallback{height:180px}}
 @media(max-width:390px){.sm-grid{grid-template-columns:1fr}.brand-name{font-size:18px}.hero-actions{gap:8px}.hero-link{padding:11px 14px}}
 @media(prefers-reduced-motion:reduce){.mg-visual-tile,.popular-card,.upcoming-card,.sm-card,.hero-link,.system-launch-btn{transition:none!important}.mg-visual-tile:hover,.popular-card:hover,.upcoming-card:hover,.sm-card:hover{transform:none}}
+
+/* ===== MANSOURI GAME // RGB CYBERPUNK VISUAL SYSTEM ===== */
+:root{--mg-red:#ff315c;--mg-green:#29f59a;--mg-black:#05070a;--mg-glass:rgba(10,15,19,.78);--mg-line:rgba(255,255,255,.12);--mg-rgb:linear-gradient(115deg,#ff315c 0%,#ffb347 24%,#d65cff 49%,#40d9ff 72%,#29f59a 100%)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background-color:#05070a;background-image:radial-gradient(ellipse at 10% 12%,#ff315c20,transparent 34%),radial-gradient(ellipse at 92% 24%,#29f59a16,transparent 33%),radial-gradient(ellipse at 50% 70%,#40d9ff0b,transparent 48%),linear-gradient(180deg,#05070a,#080b0d 52%,#050608);color:#f5fbf8}
+body:before{opacity:.25;background-image:linear-gradient(#29f59a0a 1px,transparent 1px),linear-gradient(90deg,#ff315c0a 1px,transparent 1px),radial-gradient(#ffffff25 .65px,transparent .65px);background-size:46px 46px,46px 46px,8px 8px;mask-image:linear-gradient(#000,transparent 90%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.24;background:linear-gradient(120deg,transparent 15%,#ff315c0b 48%,transparent 68%,#29f59a0b);background-size:220% 220%;animation:mgAmbient 22s ease-in-out infinite}
+@keyframes mgAmbient{0%,100%{background-position:0 40%}50%{background-position:100% 60%}}
+header{position:sticky;top:0;z-index:100;padding:12px 16px;background:rgba(5,9,12,.76);border-bottom:1px solid #29f59a55;backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);box-shadow:0 12px 42px #0009,0 1px 24px #ff315c18}
+header:before{right:10%;background:radial-gradient(circle,#ff315c35,transparent 68%)}
+header:after{left:10%;background:radial-gradient(circle,#29f59a2c,transparent 68%)}
+.logo{gap:0;min-height:64px}
+.mg-mark{width:64px;height:64px;display:grid;place-items:center;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none;transform:none;filter:drop-shadow(0 0 8px #ff315c77) drop-shadow(0 0 16px #29f59a55);animation:mgLogoFloat 5s ease-in-out infinite}
+.mg-symbol{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 2px #000b)}
+@keyframes mgLogoFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.035)}}
+.loader-core .mg-mark{width:92px;height:92px;margin:0 auto 15px}
+.loader-core .brand-name{display:none}
+.loader-core{border:1px solid #29f59a44;background:linear-gradient(145deg,#10171bdc,#080b10ee);box-shadow:0 35px 100px #000b,0 0 55px #ff315c20,0 0 65px #29f59a18,inset 0 1px #ffffff20}
+#loading-screen{background:radial-gradient(ellipse at 50% 45%,#15251f,#07080b 78%)}
+#loading-screen:before{border-color:#ff315c35;box-shadow:0 0 75px #ff315c1c}
+#loading-screen:after{border-color:#29f59a35;box-shadow:0 0 75px #29f59a1c}
+.loader-mark{background:var(--mg-rgb);box-shadow:0 8px 0 #111,0 0 32px #29f59a55}
+#loader-fill{background:linear-gradient(90deg,#ff315c,#d65cff,#40d9ff,#29f59a);box-shadow:0 0 18px #29f59acc}
+.loader-orbit{border-color:#ff315c35}.orbit-two{border-color:#29f59a44}
+.hero{min-height:390px;padding:82px 18px 76px;background:radial-gradient(ellipse at 18% 70%,#29f59a18,transparent 40%),radial-gradient(ellipse at 50% 0,#ff315c2b,transparent 55%),linear-gradient(135deg,#170910,#0c1212 54%,#07090d);border-bottom:1px solid #29f59a33}
+.hero:before,.hero:after{border-color:#ff315c38;box-shadow:0 0 42px #ff315c20,inset 0 0 30px #ff315c0d}
+.hero:after{border-color:#29f59a40;box-shadow:0 0 42px #29f59a1b,inset 0 0 30px #29f59a0d}
+.hero h1{background:linear-gradient(100deg,#fff,#ffb4c3 42%,#9effd0);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 28px #ff315c35}
+.hero-kicker,.section-head span{color:#8cffc6;text-shadow:0 0 16px #29f59a88;letter-spacing:3px}
+.hero-orb{border-color:#29f59a38;box-shadow:0 0 85px #ff315c22,0 0 110px #29f59a1a}
+.hero-link,.hero-link.ghost{color:#fff;border:1px solid transparent;background:linear-gradient(#090d10,#090d10) padding-box,var(--mg-rgb) border-box;box-shadow:0 0 20px #ff315c18,0 0 22px #29f59a13;transition:transform .25s,box-shadow .25s}
+.hero-link:first-child{background:linear-gradient(110deg,#ff315c,#b51b55);border:1px solid #ff7991}
+.hero-link:hover{transform:translateY(-3px);box-shadow:0 0 25px #ff315c44,0 0 25px #29f59a30}
+main{max-width:1360px}
+main>h2,.sm-head h2{color:#fff;text-shadow:0 0 20px #ff315c45,0 0 24px #29f59a20}
+.section-head{position:relative;padding:0 0 13px;margin-bottom:19px}
+.section-head:after{content:"";height:2px;width:min(180px,42%);position:absolute;bottom:0;right:0;background:linear-gradient(90deg,#ff315c,#d65cff,#40d9ff,#29f59a);box-shadow:0 0 12px #29f59a77;transform-origin:right;animation:mgLine 4s ease-in-out infinite}
+@keyframes mgLine{0%,100%{transform:scaleX(.62);opacity:.7}50%{transform:scaleX(1);opacity:1}}
+.section-head b{color:#fff;text-shadow:0 0 15px #ff315c40}
+.section-head b:after{content:"";display:inline-block;width:5px;height:5px;margin:0 9px 3px 0;border-radius:50%;background:#29f59a;box-shadow:0 0 12px #29f59a}
+.card,.popular-card,.upcoming-card,.featured-slider,.status,.empty,.sm-card,.system-launch-card{background:linear-gradient(145deg,rgba(18,25,26,.88),rgba(7,10,13,.92));border:1px solid #ffffff19;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 42px #0007,inset 0 1px #ffffff0b}
+.card:before{background:linear-gradient(90deg,transparent,#ff315c,#d65cff,#40d9ff,#29f59a,transparent);height:2px}
+.card:hover,.popular-card:hover,.upcoming-card:hover{border-color:#29f59a80;box-shadow:0 20px 45px #0009,0 0 0 1px #ff315c25,0 0 25px #29f59a22,0 0 34px #ff315c20,inset 0 1px #ffffff18}
+.card:hover{transform:translateY(-7px) rotateX(1deg)}
+.tag{color:#a6ffd4;background:#29f59a12;border-color:#29f59a45}
+.info h3{color:#fff}.desc{color:#c3d0ca}.meta{color:#9eaaa5}.source,.read{color:#ff829b}.read:hover{color:#9effd0}
+.toolbar input{background:#080d10d9;border:1px solid #ffffff20;backdrop-filter:blur(12px)}
+.toolbar input:focus{border-color:#29f59a;box-shadow:0 0 0 3px #29f59a18,0 0 22px #ff315c18}
+.btn{background:linear-gradient(#080c0f,#080c0f) padding-box,var(--mg-rgb) border-box;border:1px solid transparent;box-shadow:0 6px 0 #020405,0 10px 20px #0007}
+.btn:hover{border-color:transparent;box-shadow:0 8px 0 #020405,0 0 22px #29f59a25,0 0 24px #ff315c22}
+.btn.active,.btn.primary{background:linear-gradient(110deg,#ff315c,#b91f56) padding-box,var(--mg-rgb) border-box;border:1px solid transparent;box-shadow:0 5px 0 #4a1024,0 0 22px #ff315c3b}
+.featured-slider{border-color:#ff315c55;box-shadow:0 20px 50px #0008,0 0 26px #29f59a12}
+.feature-no-image{border-color:#29f59a66;background:linear-gradient(120deg,#ff315c,#a51d70 48%,#087e71);box-shadow:0 0 22px #29f59a22}
+.popular-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.popular-card{min-height:245px;padding:0 0 18px;overflow:hidden;transform-style:preserve-3d;perspective:900px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.popular-card .popular-art-img{display:block;width:100%;height:145px;object-fit:cover;border-radius:0 0 12px 12px;transition:transform .45s,filter .45s}
+.popular-card span,.popular-card b,.popular-card small{margin-inline:17px}
+.popular-card span{margin-top:13px;color:#ff819b}
+.popular-card:nth-child(even) span{color:#83ffc0}
+.popular-card b{font-size:19px;color:#fff}
+.popular-card small{color:#a7b7ae}
+.upcoming-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.upcoming-card{transform-style:preserve-3d;transition:transform .35s,border-color .3s,box-shadow .3s}
+.upcoming-art{border:1px solid #ffffff18}
+#system-monitor{margin:38px auto;padding:clamp(18px,3vw,30px);border:1px solid #29f59a55;border-radius:24px;background:radial-gradient(ellipse at 8% 0,#29f59a13,transparent 40%),linear-gradient(145deg,#10191aef,#080b10f7);box-shadow:0 24px 70px #0009,0 0 30px #29f59a12}
+.sm-card{border-color:#ffffff19;border-radius:16px}
+.sm-card:hover{border-color:#29f59a77;box-shadow:0 0 22px #29f59a1b,0 0 20px #ff315c13}
+.sm-label{color:#83ffc0}.sm-live{color:#8dffbe}
+.system-launch-card{border-color:#29f59a55;background:radial-gradient(circle at 10% 50%,#29f59a1d,transparent 42%),linear-gradient(120deg,#160d16,#0b1513)}
+.system-launch-btn{background:linear-gradient(110deg,#ff315c,#a51d70 52%,#087e71);border-color:#29f59a66}
+.release-status{color:#9effd0;background:#29f59a14;border-color:#29f59a55}
+.release-countdown div{border-color:#29f59a55;background:linear-gradient(145deg,#10251d,#101116);box-shadow:0 0 16px #29f59a14}
+.release-countdown span{color:#8dffc0}
+.mg-news-fallback{background:radial-gradient(circle at 50% 35%,#29f59a2c,transparent 48%),linear-gradient(145deg,#250b18,#080d0c 72%);border-color:#29f59a55}
+.mg-fallback-mark{width:70px;height:70px;border:0;border-radius:0;background:transparent;box-shadow:none;font-size:0;position:relative}
+.mg-fallback-mark:before{content:"";position:absolute;inset:7px;background:linear-gradient(135deg,#ff315c,#d65cff 45%,#40d9ff 70%,#29f59a);clip-path:polygon(50% 0,68% 24%,100% 14%,82% 50%,100% 84%,64% 77%,50% 100%,36% 77%,0 84%,18% 50%,0 14%,32% 24%);filter:drop-shadow(0 0 12px #29f59a)}
+.mg-news-fallback b{color:#fff;text-shadow:0 0 18px #29f59a66}
+.mg-news-fallback small{color:#8dffc0}
+.foot{border-top:1px solid #29f59a55;background:radial-gradient(ellipse at 50% 0,#29f59a13,transparent 60%),linear-gradient(180deg,transparent,#ff315c0c);color:#aab8b0;text-shadow:0 0 14px #ff315c20}
+.foot strong{background:var(--mg-rgb);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:0 0 20px #29f59a33}
+.mg-menu-toggle{position:fixed;right:22px;bottom:22px;z-index:120;display:flex;flex-direction:column;justify-content:center;gap:5px;width:58px;height:58px;padding:0 17px;border:1px solid transparent;border-radius:19px;background:linear-gradient(#0b1112ed,#0b1112ed) padding-box,var(--mg-rgb) border-box;box-shadow:0 10px 30px #000a,0 0 25px #29f59a25,0 0 25px #ff315c20;backdrop-filter:blur(18px);cursor:pointer;transition:transform .25s,box-shadow .25s}
+.mg-menu-toggle:hover{transform:translateY(-4px);box-shadow:0 14px 35px #000a,0 0 30px #29f59a44}
+.mg-menu-toggle span{display:block;width:23px;height:2px;border-radius:3px;background:linear-gradient(90deg,#ff315c,#29f59a);box-shadow:0 0 8px #29f59a77;transition:transform .25s,opacity .2s}
+.mg-menu-open .mg-menu-toggle span:first-child{transform:translateY(7px) rotate(45deg)}
+.mg-menu-open .mg-menu-toggle span:nth-child(2){opacity:0}
+.mg-menu-open .mg-menu-toggle span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.mg-menu-shade{position:fixed;inset:0;z-index:129;background:#020405b8;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.mg-menu-shade[hidden]{display:none}
+.mg-drawer{position:fixed;z-index:130;top:0;right:0;width:min(370px,88vw);height:100dvh;padding:25px 22px;display:flex;flex-direction:column;gap:9px;overflow:auto;background:linear-gradient(155deg,#111b1beF,#080b10f5);border-left:1px solid #29f59a55;box-shadow:-25px 0 80px #000b,0 0 35px #ff315c18;backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);transform:translateX(110%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
+.mg-menu-open .mg-drawer{transform:translateX(0);visibility:visible}
+.mg-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:8px 3px 23px;margin-bottom:12px;border-bottom:1px solid #ffffff18;color:#9effd0;font-weight:900;letter-spacing:3px}
+.mg-close{width:38px;height:38px;border:1px solid #ff315c66;border-radius:12px;background:#ff315c12;color:white;font-size:25px;cursor:pointer}
+.mg-drawer>a{display:flex;align-items:center;gap:14px;padding:15px 14px;border:1px solid #ffffff12;border-radius:13px;color:#fff;text-decoration:none;background:#ffffff06;transition:background .2s,border-color .2s,transform .2s}
+.mg-drawer>a:hover{transform:translateX(-4px);border-color:#29f59a66;background:#29f59a10;box-shadow:0 0 18px #29f59a12}
+.mg-drawer>a:first-of-type{color:#9effd0}
+.mg-drawer-foot{margin-top:auto;padding-top:24px;color:#899991;font-size:10px;letter-spacing:2px;text-align:center}
+.mg-reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.mg-reveal.mg-inview{opacity:1;transform:translateY(0)}
+.mg-reveal.mg-inview .section-head:after{animation:mgLine 4s ease-in-out infinite}
+.mg-cursor-halo{position:fixed;z-index:90;left:0;top:0;width:180px;height:180px;border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%);background:radial-gradient(circle,#29f59a13 0%,#ff315c0b 38%,transparent 72%);mix-blend-mode:screen;transition:opacity .25s}
+@media(hover:hover) and (pointer:fine){body.mg-cursor-active .mg-cursor-halo{opacity:1}}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:#050708}::-webkit-scrollbar-thumb{border:2px solid #050708;border-radius:20px;background:linear-gradient(180deg,#ff315c,#d65cff,#29f59a);box-shadow:0 0 10px #29f59a}
+*{scrollbar-color:#29f59a #050708;scrollbar-width:thin}
+#top,#featured,#popular,#upcoming,#system-monitor,#news-heading{scroll-margin-top:94px}
+@media(max-width:900px){.popular-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.upcoming-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ header{padding:8px 12px}.logo{min-height:54px}.mg-mark{width:54px;height:54px}
+ .hero{min-height:360px;padding:58px 15px}.hero h1{font-size:clamp(25px,7vw,34px)}.hero p{font-size:13px}
+ main{padding:22px 12px}.feature-wrap,.popular-section,.upcoming-section{padding:0 12px}
+ .popular-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.popular-card{min-height:205px}.popular-card .popular-art-img{height:112px}.popular-card b{font-size:16px}
+ .upcoming-grid{grid-template-columns:1fr;gap:12px}.grid{grid-template-columns:1fr;gap:14px}.thumb,.noimg,.mg-news-fallback{height:190px}
+ .toolbar{gap:8px}.toolbar input{min-width:0;width:100%;flex-basis:100%}.toolbar .btn{flex:1}
+ #system-monitor{margin:25px 12px;padding:17px 13px}.sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .system-launch{padding:0 12px}.system-launch-card{align-items:flex-start;flex-direction:column}.system-launch-btn{width:100%}
+ .mg-menu-toggle{right:15px;bottom:15px;width:54px;height:54px}
+ .mg-drawer{width:min(360px,92vw)}
+ .mg-cursor-halo{display:none}
+}
+@media(max-width:360px){.popular-grid{grid-template-columns:1fr}.sm-grid{grid-template-columns:1fr}.hero-actions{gap:8px}.hero-link{padding:11px 13px}}
+@media(prefers-reduced-motion:reduce){
+ body:after,.mg-mark,.section-head:after{animation:none!important}
+ .mg-reveal{opacity:1;transform:none;transition:none}
+ .mg-menu-toggle,.mg-drawer,.card,.popular-card,.upcoming-card{transition:none!important}
+}
+
 </style></head>
-<body class="booting"><div id="loading-screen"><div class="loader-orbit"></div><div class="loader-orbit orbit-two"></div><div class="loader-core"><div class="logo loader-logo"><span class="mg-mark">MG</span><span class="brand-name">MANSOURI GAME</span></div><div class="loader-caption">در حال آماده‌سازی دنیای بازی‌ها...</div><div class="loader-percent" id="loader-percent">۰٪</div><div class="loader-track"><div id="loader-fill"></div></div><div class="loader-state" id="loader-state">در حال اتصال به منابع خبری</div></div></div>
-<header><div class="logo"><span class="mg-mark">MG</span><span class="brand-name">MANSOURI GAME</span></div><div class="sub">اخبار فارسی بازی • PC & ANDROID</div></header>
+<body class="booting"><div id="loading-screen"><div class="loader-orbit"></div><div class="loader-orbit orbit-two"></div><div class="loader-core"><div class="logo loader-logo"><span class="mg-mark" aria-label="نماد MANSOURI GAME"><svg class="mg-symbol" viewBox="0 0 100 100" role="img" aria-label="نماد اختصاصی MANSOURI GAME" xmlns="http://www.w3.org/2000/svg"><path d="M17 25 35 12 49 25 34 41 23 60 41 82" fill="none" stroke="#ff315c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="m83 25-18-13-14 13 15 16 11 19-18 22" fill="none" stroke="#27f59a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="m50 17 10 10-10 10-10-10 10-10Z" fill="#40d9ff"/><path d="m50 34 17 16-17 17-17-17 17-16Z" fill="none" stroke="#b65cff" stroke-width="5" stroke-linejoin="round"/><path d="m50 43 8 7-8 8-8-8 8-7Z" fill="#fff"/><path d="M50 68v12" stroke="#ff315c" stroke-width="6" stroke-linecap="round"/></svg></span></div><div class="loader-caption">در حال آماده‌سازی دنیای بازی‌ها...</div><div class="loader-percent" id="loader-percent">۰٪</div><div class="loader-track"><div id="loader-fill"></div></div><div class="loader-state" id="loader-state">در حال اتصال به منابع خبری</div></div></div>
+<header id="top"><div class="logo"><span class="mg-mark" aria-label="نماد MANSOURI GAME"><svg class="mg-symbol" viewBox="0 0 100 100" role="img" aria-label="نماد اختصاصی MANSOURI GAME" xmlns="http://www.w3.org/2000/svg"><path d="M17 25 35 12 49 25 34 41 23 60 41 82" fill="none" stroke="#ff315c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="m83 25-18-13-14 13 15 16 11 19-18 22" fill="none" stroke="#27f59a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="m50 17 10 10-10 10-10-10 10-10Z" fill="#40d9ff"/><path d="m50 34 17 16-17 17-17-17 17-16Z" fill="none" stroke="#b65cff" stroke-width="5" stroke-linejoin="round"/><path d="m50 43 8 7-8 8-8-8 8-7Z" fill="#fff"/><path d="M50 68v12" stroke="#ff315c" stroke-width="6" stroke-linecap="round"/></svg></span></div><div class="sub">اخبار فارسی بازی • PC & ANDROID</div></header>
 <section class="hero"><div class="hero-kicker">WELCOME TO THE GAMEVERSE</div><h1>دنیای بازی، همیشه به‌روز!</h1><p>خبرهای تازه، بازی‌های محبوب و تاریخ انتشار بازی‌های آینده<br>همه در یک پایگاه گیمینگ</p><div class="hero-actions"><a href="#featured" class="hero-link">اخبار ویژه</a><a href="#upcoming" class="hero-link ghost">بازی‌های آینده</a><a href="#system-monitor" class="hero-link ghost">مانیتور زنده سیستم</a></div><div class="hero-orb"></div></section><section class="mg-visual-gallery" aria-label="گالری تصاویر گیمینگ">
  <article class="mg-visual-tile"><div class="mg-visual-copy"><span>ULTIMATE GAMING WORLD</span><b>وارد دنیای هیجان‌انگیز بازی‌ها شو</b></div></article>
  <article class="mg-visual-tile"><div class="mg-visual-copy"><span>ESPORTS</span><b>دنیای رقابت و هیجان</b></div></article>
@@ -316,7 +441,7 @@ header{position:relative;z-index:5;backdrop-filter:blur(18px);border-bottom-colo
 </section>
 <section id="featured" class="feature-wrap"><div class="section-head"><span>FEATURED NEWS</span><b>اخبار ویژه</b></div><div id="featured-slider" class="featured-slider"><div class="feature-placeholder">در حال آماده‌سازی اخبار ویژه…</div></div></section>
 <main>
-<section class="popular-section"><div class="section-head"><span>POPULAR GAMES</span><b>بازی‌های محبوب</b></div><div class="popular-grid"><div class="popular-card"><img class="popular-art-img" src="https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg" alt="GTA V" loading="lazy"><span>01</span><b>GTA V</b><small>OPEN WORLD</small></div><div class="popular-card"><img class="popular-art-img" src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/MC_TheWildUpdate_540x300.png" alt="Minecraft" loading="lazy"><span>02</span><b>Minecraft</b><small>SANDBOX</small></div><div class="popular-card"><img class="popular-art-img" src="https://cdn.akamai.steamstatic.com/steam/apps/2669320/header.jpg" alt="EA SPORTS FC" loading="lazy"><span>03</span><b>EA SPORTS FC</b><small>SPORTS</small></div><div class="popular-card"><img class="popular-art-img" src="https://cdn.akamai.steamstatic.com/steam/apps/1938090/header.jpg" alt="Call of Duty" loading="lazy"><span>04</span><b>Call of Duty</b><small>ACTION</small></div></div></section>
+<section id="popular" class="popular-section"><div class="section-head"><span>POPULAR GAMES</span><b>بازی‌های محبوب</b></div><div class="popular-grid"><div class="popular-card"><img class="popular-art-img" src="https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg" alt="GTA V" loading="lazy"><span>01</span><b>GTA V</b><small>OPEN WORLD</small></div><div class="popular-card"><img class="popular-art-img" src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/MC_TheWildUpdate_540x300.png" alt="Minecraft" loading="lazy"><span>02</span><b>Minecraft</b><small>SANDBOX</small></div><div class="popular-card"><img class="popular-art-img" src="https://cdn.akamai.steamstatic.com/steam/apps/2669320/header.jpg" alt="EA SPORTS FC" loading="lazy"><span>03</span><b>EA SPORTS FC</b><small>SPORTS</small></div><div class="popular-card"><img class="popular-art-img" src="https://cdn.akamai.steamstatic.com/steam/apps/1938090/header.jpg" alt="Call of Duty" loading="lazy"><span>04</span><b>Call of Duty</b><small>ACTION</small></div></div></section>
 <section id="upcoming" class="upcoming-section"><div class="section-head"><span>UPCOMING GAMES</span><b>بازی‌های آینده</b></div><div class="upcoming-grid"><div class="upcoming-card"><div class="upcoming-art art-one">GTA VI</div><h3>Grand Theft Auto VI</h3><p>عرضه جهانی: ۱۹ نوامبر ۲۰۲۶</p><strong class="release-status released">● منتشر شده</strong></div><div class="upcoming-card"><div class="upcoming-art art-two">THE WITCHER</div><h3>The Witcher 4</h3><p>پنجره انتشار اعلام‌شده: سال ۲۰۲۸</p><strong class="release-status">● در انتظار تاریخ دقیق</strong></div><div class="upcoming-card"><div class="upcoming-art art-three">FABLE</div><h3>Fable</h3><p>تاریخ انتشار: ۲۳ فوریه ۲۰۲۷</p><div class="release-countdown" id="fable-countdown" aria-live="polite"><div><b id="fable-days">--</b><span>روز</span></div><div><b id="fable-hours">--</b><span>ساعت</span></div><div><b id="fable-minutes">--</b><span>دقیقه</span></div><div><b id="fable-seconds">--</b><span>ثانیه</span></div></div></div></div></section>
 
 
@@ -342,7 +467,7 @@ header{position:relative;z-index:5;backdrop-filter:blur(18px);border-bottom-colo
  <div class="sm-disclaimer">بعضی مرورگرها برای حفظ حریم خصوصی، مدل دقیق دستگاه، مقدار واقعی RAM یا جزئیات گرافیک را مخفی می‌کنند؛ در این موارد اطلاعات تقریبی یا وضعیت «در دسترس نیست» نمایش داده می‌شود.</div>
 </section>
 
-<h2>📰 آخرین اخبار گیمینگ</h2>
+<h2 id="news-heading">📰 آخرین اخبار گیمینگ</h2>
 <div class="toolbar"><input id="search" type="search" placeholder="🔍 جست‌وجوی عنوان یا خبر..." autocomplete="off"><button id="refresh" class="btn primary">⟳ بروزرسانی خبرها</button></div>
 <div class="toolbar" id="filters"><button class="btn active" data-filter="all">همه</button><button class="btn" data-filter="PC">کامپیوتر 💻</button><button class="btn" data-filter="Android">اندروید 📱</button></div>
 <div id="status" class="status">در حال اتصال به منابع خبری…</div>
@@ -350,6 +475,7 @@ header{position:relative;z-index:5;backdrop-filter:blur(18px);border-bottom-colo
 <p class="small">خبرها و تصاویر از فیدهای رسانه‌های فارسی‌زبان دریافت می‌شوند. برای خواندن متن کامل، وارد وب‌سایت منبع شوید. نمایش تصویر به وجود تصویر در فید و در دسترس بودن سرور تصویر بستگی دارد.</p>
 </main>
 <footer class="foot"><strong style="color:#ff5966">MANSOURI GAME</strong><br>مجله تخصصی بازی‌های ویدیویی</footer>
+<div class="mg-menu-shade" id="mg-menu-shade" hidden></div><aside class="mg-drawer" id="mg-drawer" aria-label="منوی اصلی" aria-hidden="true"><div class="mg-drawer-head"><span>GAME MENU</span><button type="button" class="mg-close" id="mg-menu-close" aria-label="بستن منو">×</button></div><a href="#top">⌂ <span>صفحه اصلی</span></a><a href="#featured">✦ <span>اخبار ویژه</span></a><a href="#popular">▣ <span>بازی‌های محبوب</span></a><a href="#upcoming">◈ <span>بازی‌های آینده</span></a><a href="#system-monitor">⌘ <span>مشخصات سیستم</span></a><a href="#news-heading">☷ <span>آخرین اخبار</span></a><div class="mg-drawer-foot">MANSOURI GAME · PLAY BEYOND</div></aside><button type="button" class="mg-menu-toggle" id="mg-menu-toggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mg-drawer"><span></span><span></span><span></span></button>
 <script>
 /* Independent loader safety timer: the page must never stay behind the intro. */
 (function(){
@@ -636,4 +762,38 @@ const smSection=$('system-monitor');
 if(smSection){const smObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){smUpdateDevice();smObserver.disconnect()}},{threshold:.12});smObserver.observe(smSection)}
 finishFirstLoad();refreshNews();setInterval(refreshNews,20*60*1000);
 </script>
+
+<script>
+/* MANSOURI GAME visual interactions: decorative only; existing site features remain untouched. */
+(function(){
+ const body=document.body,drawer=document.getElementById('mg-drawer'),toggle=document.getElementById('mg-menu-toggle'),shade=document.getElementById('mg-menu-shade'),close=document.getElementById('mg-menu-close');
+ function setMenu(open){
+  body.classList.toggle('mg-menu-open',open);
+  toggle?.setAttribute('aria-expanded',String(open));
+  drawer?.setAttribute('aria-hidden',String(!open));
+  if(shade)shade.hidden=!open;
+  if(open)close?.focus();else toggle?.focus();
+ }
+ toggle?.addEventListener('click',()=>setMenu(!body.classList.contains('mg-menu-open')));
+ close?.addEventListener('click',()=>setMenu(false));
+ shade?.addEventListener('click',()=>setMenu(false));
+ drawer?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&body.classList.contains('mg-menu-open'))setMenu(false)});
+ const revealTargets=document.querySelectorAll('.hero,.mg-visual-gallery,.system-launch,.feature-wrap,.popular-section,.upcoming-section,#system-monitor,main>h2,.toolbar,#status,#grid,.foot');
+ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('mg-inview');observer.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
+  revealTargets.forEach(el=>{el.classList.add('mg-reveal');observer.observe(el)});
+ }else revealTargets.forEach(el=>el.classList.add('mg-inview'));
+ if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+  const halo=document.createElement('div');halo.className='mg-cursor-halo';document.body.appendChild(halo);document.body.classList.add('mg-cursor-active');
+  let scheduled=false,lastX=0,lastY=0;
+  document.addEventListener('pointermove',e=>{lastX=e.clientX;lastY=e.clientY;if(!scheduled){scheduled=true;requestAnimationFrame(()=>{halo.style.left=lastX+'px';halo.style.top=lastY+'px';scheduled=false})}},{passive:true});
+  document.querySelectorAll('.popular-card,.upcoming-card').forEach(card=>{
+   card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.transform='perspective(850px) rotateX('+((.5-y)*7)+'deg) rotateY('+((x-.5)*9)+'deg) translateY(-5px)'},{passive:true});
+   card.addEventListener('pointerleave',()=>{card.style.transform=''},{passive:true});
+  });
+ }
+})();
+</script>
+
 </body></html>
