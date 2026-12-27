@@ -192,6 +192,21 @@ header:before,header:after{width:360px;height:360px;top:-245px;filter:blur(8px)}
 .sports-news-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .sports-news-state{font-size:11px;color:#ffcf86;line-height:1.9}
 @media(max-width:600px){.sports-news{padding:0 13px}.sports-news-panel{padding:17px}}
+
+.sports-news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;margin-top:20px}
+.sports-news-card{overflow:hidden;display:flex;flex-direction:column;min-width:0;border:1px solid #ffffff18;border-radius:16px;background:linear-gradient(145deg,#1b1b2b,#0c101b);box-shadow:0 12px 28px #0005;transition:transform .22s,border-color .22s}
+.sports-news-card:hover{transform:translateY(-5px);border-color:#28c8ff66}
+.sports-news-card img,.sports-news-noimg{width:100%;height:160px;object-fit:cover;background:linear-gradient(135deg,#102334,#17101e)}
+.sports-news-noimg{display:grid;place-items:center;color:#8da5b8;font-size:12px}
+.sports-news-card-body{display:flex;flex-direction:column;gap:9px;padding:15px;flex:1}
+.sports-news-card h3{margin:0;font-size:14px;line-height:1.9;color:#fff}
+.sports-news-card p{margin:0;color:#b9c5d5;font-size:12px;line-height:1.9}
+.sports-news-card .meta{margin-top:auto}
+.sports-news-card a{color:#7edcff;text-decoration:none;font-size:12px;font-weight:bold}
+.sports-news-card a:hover{color:#fff}
+@media(max-width:600px){.sports-news-grid{grid-template-columns:1fr 1fr;gap:10px}.sports-news-card img,.sports-news-noimg{height:115px}.sports-news-card-body{padding:11px}.sports-news-card h3{font-size:12px}}
+@media(max-width:390px){.sports-news-grid{grid-template-columns:1fr}}
+
 /* ===== END MG SPORTS NEWS ===== */
 
 </style></head>
@@ -206,20 +221,21 @@ header:before,header:after{width:360px;height:360px;top:-245px;filter:blur(8px)}
 <section id="sports-news" class="sports-news">
  <div class="section-head"><span>MG SPORTS NEWS</span><b>آخرین اخبار ورزشی</b></div>
  <div class="sports-news-panel">
-  <div class="hub-heading"><div class="section-head"><span>POWERED BY VARZESH3</span><b>اخبار ورزش سه</b></div><span class="hub-chip">منبع رسمی</span></div>
-  <p>اخبار فوتبال ایران و جهان، پرسپولیس، نقل‌وانتقالات و سایر رشته‌های ورزشی را از ورزش سه دنبال کن. فید خودکار RSS ورزش سه در حال حاضر پاسخ‌گو نیست؛ برای همین تیتر یا خبر ساختگی نمایش نمی‌دهیم.</p>
-  <div class="sports-news-actions"><a class="hero-link" href="https://www.varzesh3.ir/" target="_blank" rel="noopener noreferrer">رفتن به اخبار ورزش سه ↗</a><span class="sports-news-state">با فعال‌شدن فید معتبر، خبرها در همین بخش نمایش داده می‌شوند.</span></div>
+  <div class="hub-heading"><div class="section-head"><span>IRANIAN SPORTS MEDIA</span><b>خبرهای تازه از رسانه‌های ورزشی ایران</b></div><span class="hub-chip">دریافت خودکار خبرها</span></div>
+  <p>خبرها از فیدهای ورزشی خبرگزاری‌های مهر و خبرآنلاین و خبرهای ورزشی ایسنا گردآوری می‌شوند. تصویر هر خبر، در صورت وجود در فید ناشر، کنار همان خبر نمایش داده می‌شود.</p>
+  <div class="sports-news-actions"><button id="sports-refresh" class="btn primary">⟳ بروزرسانی اخبار ورزشی</button><span id="sports-status" class="sports-news-state">در حال اتصال به منابع ورزشی…</span></div>
+  <div id="sports-grid" class="sports-news-grid"><div class="fixture-empty">در حال دریافت اخبار ورزشی…</div></div>
  </div>
 </section>
 
 <section id="football-center" class="mg-hub">
- <div class="hub-heading"><div class="section-head"><span>MG FOOTBALL CENTER</span><b>مرکز فوتبال • لیگ برتر خلیج فارس</b></div><span class="hub-chip">منبع پیگیری: ورزش سه</span></div>
+ <div class="hub-heading"><div class="section-head"><span>MG FOOTBALL CENTER</span><b>مرکز فوتبال • لیگ برتر خلیج فارس</b></div><span class="hub-chip">منابع خبری ورزشی</span></div>
  <div class="football-shell">
   <div class="football-tabs"><span class="football-tab active">جدول لیگ</span><span class="football-tab">بازی‌های پیش‌رو</span></div>
   <div class="football-table-wrap"><table class="football-table"><thead><tr><th>#</th><th style="text-align:right">تیم</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>تفاضل</th><th>امتیاز</th></tr></thead><tbody id="mg-football-standings"><tr><td colspan="8" class="football-empty">جدول رسمی پس از اتصال منبع داده معتبر اینجا نمایش داده می‌شود؛ لوگوی هر تیم نیز کنار نامش قرار می‌گیرد.</td></tr></tbody></table></div>
   <div class="football-fixtures" id="mg-football-fixtures"><div class="fixture-empty">📅 برنامه بازی‌های پیش‌رو پس از اتصال منبع مسابقات نمایش داده می‌شود.</div><div class="fixture-empty">⚽ نتایج زنده و وضعیت مسابقات در همین بخش قرار می‌گیرند.</div></div>
-  <div class="football-note">برای نمایش جدول، لوگوها، مسابقات زنده و تحلیل آماری معتبر، باید سرویس داده فوتبال به یک واسط امن سمت سرور متصل شود. در این بخش هیچ درصد پیش‌بینی نمایش داده نمی‌شود. برای مشاهده آخرین جدول و برنامه مسابقات، از منبع ورزش سه استفاده کن.</div>
-  <a class="hero-link" href="https://www.varzesh3.com/" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:14px">مشاهده جدول و نتایج در ورزش سه ↗</a>
+  <div class="football-note">برای نمایش جدول، لوگوها، مسابقات زنده و تحلیل آماری معتبر، باید سرویس داده فوتبال به یک واسط امن سمت سرور متصل شود. در این بخش هیچ درصد پیش‌بینی نمایش داده نمی‌شود. برای مشاهده آخرین جدول و برنامه مسابقات، از منابع رسمی لیگ و باشگاه‌ها استفاده کن.</div>
+  
  </div>
 </section>
 <h2>📰 آخرین اخبار گیمینگ</h2>
@@ -304,6 +320,45 @@ try{const saved=JSON.parse(localStorage.getItem('mansouriGameNews')||'[]');if(Ar
 $('search').addEventListener('input',render);
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll('#filters .btn').forEach(x=>x.classList.toggle('active',x===b));render()});
 $('refresh').addEventListener('click',refreshNews);
+const SPORTS_FEEDS=[
+ {name:'خبرگزاری مهر',url:'https://www.mehrnews.com/rss/tp/9',type:'sports'},
+ {name:'خبرآنلاین',url:'https://www.khabaronline.ir/rss/tp/6',type:'sports'},
+ {name:'ایسنا',url:'https://www.isna.ir/rss',type:'sports',filterSports:true}
+];
+let sportsBusy=false;
+function isSportsStory(item){
+ const text=((item.title||'')+' '+(item.description||'')+' '+(item.content||'')+' '+(item.categories||[]).join(' ')).toLowerCase();
+ return /(ورزش|فوتبال|پرسپولیس|استقلال|سپاهان|تراکتور|لیگ برتر|جام ملت|تیم ملی|بازیکن|مربی|کشتی|والیبال|بسکتبال|فوتسال|تنیس|المپیک|فدراسیون|گلزنی|گلزن|داور|قهرمانی|قهرمان|مسابقه|ورزشکار|استادیوم|باشگاه)/.test(text);
+}
+async function refreshSports(){
+ if(sportsBusy)return;
+ sportsBusy=true;
+ const btn=$('sports-refresh'),status=$('sports-status'),grid=$('sports-grid');
+ btn.disabled=true;btn.textContent='در حال دریافت…';status.textContent='در حال دریافت خبر از رسانه‌های ورزشی…';
+ const results=await Promise.allSettled(SPORTS_FEEDS.map(async feed=>{
+  const items=await getFeed(feed);
+  return feed.filterSports?items.filter(n=>isSportsStory(n)):items;
+ }));
+ let incoming=[],ok=0,failed=[];
+ results.forEach((r,i)=>{if(r.status==='fulfilled'){ok++;incoming.push(...r.value)}else{failed.push(SPORTS_FEEDS[i].name);console.warn('Sports feed error:',SPORTS_FEEDS[i].name,r.reason)}});
+ const unique=new Map();
+ incoming.forEach(n=>{if(n.link&&!unique.has(n.link))unique.set(n.link,n)});
+ const list=[...unique.values()].sort((a,b)=>dateValue(b.date)-dateValue(a.date)).slice(0,30);
+ if(list.length){
+  grid.innerHTML=list.map(n=>{
+   const image=n.image?'<img src="'+esc(n.image)+'" alt="'+esc(n.title)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'sports-news-noimg\',textContent:\'تصویر در دسترس نیست\'}))">':'<div class="sports-news-noimg">تصویر در فید موجود نیست</div>';
+   const date=dateValue(n.date),dateText=date?new Date(date).toLocaleString('fa-IR'):'تاریخ ثبت نشده';
+   return '<article class="sports-news-card">'+image+'<div class="sports-news-card-body"><h3>'+esc(n.title)+'</h3>'+(n.description?'<p>'+esc(n.description)+'</p>':'')+'<div class="meta"><span class="source">'+esc(n.source)+'</span><br>'+esc(dateText)+'</div><a href="'+esc(n.link)+'" target="_blank" rel="noopener noreferrer">ادامه خبر در منبع ↗</a></div></article>';
+  }).join('');
+  status.textContent='دریافت شد: '+list.length+' خبر • '+ok+' منبع پاسخ داد'+(failed.length?' • ناموفق: '+failed.join('، '):'');
+ }else{
+  grid.innerHTML='<div class="fixture-empty">فعلاً خبری از فیدها دریافت نشد. چند لحظه بعد دوباره امتحان کن.</div>';
+  status.textContent='خبر تازه دریافت نشد'+(failed.length?' • منابع ناموفق: '+failed.join('، '):'');
+ }
+ sportsBusy=false;btn.disabled=false;btn.textContent='⟳ بروزرسانی اخبار ورزشی';
+}
+$('sports-refresh').addEventListener('click',refreshSports);
+
 
 
 function updateFableCountdown(){
@@ -317,6 +372,6 @@ function updateFableCountdown(){
 }
 updateFableCountdown();setInterval(updateFableCountdown,1000);
 
-finishFirstLoad();refreshNews();setInterval(refreshNews,20*60*1000);
+finishFirstLoad();refreshNews();refreshSports();setInterval(refreshNews,20*60*1000);setInterval(refreshSports,20*60*1000);
 </script>
 </body></html>
