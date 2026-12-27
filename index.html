@@ -184,6 +184,16 @@ header:before,header:after{width:360px;height:360px;top:-245px;filter:blur(8px)}
 @media(max-width:700px){.stream-grid{grid-template-columns:1fr}.mg-hub{padding:0 13px}.football-shell{padding:14px}.hub-heading{align-items:flex-start}}
 /* ===== END MG FOOTBALL + STREAM HUB ===== */
 
+
+/* ===== MG SPORTS NEWS ===== */
+.sports-news{max-width:1320px;margin:42px auto;padding:0 18px}
+.sports-news-panel{position:relative;overflow:hidden;padding:24px;border:1px solid #35caff55;border-radius:22px;background:radial-gradient(ellipse at 90% 0,#168dff20,transparent 45%),linear-gradient(145deg,#111a2aee,#100d19f2);box-shadow:0 22px 55px #0007}
+.sports-news-panel p{color:#c6d3e2;font-size:13px;line-height:2;margin:12px 0 18px}
+.sports-news-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.sports-news-state{font-size:11px;color:#ffcf86;line-height:1.9}
+@media(max-width:600px){.sports-news{padding:0 13px}.sports-news-panel{padding:17px}}
+/* ===== END MG SPORTS NEWS ===== */
+
 </style></head>
 <body class="booting"><div id="loading-screen"><div class="loader-orbit"></div><div class="loader-orbit orbit-two"></div><div class="loader-core"><div class="logo loader-logo"><span class="mg-mark">MG</span><span class="brand-name">MANSOURI GAME</span></div><div class="loader-caption">در حال آماده‌سازی دنیای بازی‌ها...</div><div class="loader-percent" id="loader-percent">۰٪</div><div class="loader-track"><div id="loader-fill"></div></div><div class="loader-state" id="loader-state">در حال اتصال به منابع خبری</div></div></div>
 <header><div class="logo"><span class="mg-mark">MG</span><span class="brand-name">MANSOURI GAME</span></div><div class="sub">اخبار فارسی بازی • PC & ANDROID</div></header>
@@ -191,6 +201,16 @@ header:before,header:after{width:360px;height:360px;top:-245px;filter:blur(8px)}
 <main>
 <section class="popular-section"><div class="section-head"><span>POPULAR GAMES</span><b>بازی‌های محبوب</b></div><div class="popular-grid"><div class="popular-card"><span>01</span><b>GTA V</b><small>OPEN WORLD</small></div><div class="popular-card"><span>02</span><b>Minecraft</b><small>SANDBOX</small></div><div class="popular-card"><span>03</span><b>EA SPORTS FC</b><small>SPORTS</small></div><div class="popular-card"><span>04</span><b>Call of Duty</b><small>ACTION</small></div></div></section>
 <section id="upcoming" class="upcoming-section"><div class="section-head"><span>UPCOMING GAMES</span><b>بازی‌های آینده</b></div><div class="upcoming-grid"><div class="upcoming-card"><div class="upcoming-art art-one">GTA VI</div><h3>Grand Theft Auto VI</h3><p>عرضه جهانی: ۱۹ نوامبر ۲۰۲۶</p><strong class="release-status released">● منتشر شده</strong></div><div class="upcoming-card"><div class="upcoming-art art-two">THE WITCHER</div><h3>The Witcher 4</h3><p>پنجره انتشار اعلام‌شده: سال ۲۰۲۸</p><strong class="release-status">● در انتظار تاریخ دقیق</strong></div><div class="upcoming-card"><div class="upcoming-art art-three">FABLE</div><h3>Fable</h3><p>تاریخ انتشار: ۲۳ فوریه ۲۰۲۷</p><div class="release-countdown" id="fable-countdown" aria-live="polite"><div><b id="fable-days">--</b><span>روز</span></div><div><b id="fable-hours">--</b><span>ساعت</span></div><div><b id="fable-minutes">--</b><span>دقیقه</span></div><div><b id="fable-seconds">--</b><span>ثانیه</span></div></div></div></div></section>
+
+
+<section id="sports-news" class="sports-news">
+ <div class="section-head"><span>MG SPORTS NEWS</span><b>آخرین اخبار ورزشی</b></div>
+ <div class="sports-news-panel">
+  <div class="hub-heading"><div class="section-head"><span>POWERED BY VARZESH3</span><b>اخبار ورزش سه</b></div><span class="hub-chip">منبع رسمی</span></div>
+  <p>اخبار فوتبال ایران و جهان، پرسپولیس، نقل‌وانتقالات و سایر رشته‌های ورزشی را از ورزش سه دنبال کن. فید خودکار RSS ورزش سه در حال حاضر پاسخ‌گو نیست؛ برای همین تیتر یا خبر ساختگی نمایش نمی‌دهیم.</p>
+  <div class="sports-news-actions"><a class="hero-link" href="https://www.varzesh3.ir/" target="_blank" rel="noopener noreferrer">رفتن به اخبار ورزش سه ↗</a><span class="sports-news-state">با فعال‌شدن فید معتبر، خبرها در همین بخش نمایش داده می‌شوند.</span></div>
+ </div>
+</section>
 
 <section id="football-center" class="mg-hub">
  <div class="hub-heading"><div class="section-head"><span>MG FOOTBALL CENTER</span><b>مرکز فوتبال • لیگ برتر خلیج فارس</b></div><span class="hub-chip">منبع پیگیری: ورزش سه</span></div>
@@ -209,7 +229,7 @@ header:before,header:after{width:360px;height:360px;top:-245px;filter:blur(8px)}
 <div id="grid" class="grid"><div class="empty">در حال دریافت خبرها…</div></div>
 <p class="small">خبرها و تصاویر از فیدهای رسانه‌های فارسی‌زبان دریافت می‌شوند. برای خواندن متن کامل، وارد وب‌سایت منبع شوید. نمایش تصویر به وجود تصویر در فید و در دسترس بودن سرور تصویر بستگی دارد.</p>
 </main>
-<footer class="foot"><strong style="color:#ff5966">MANSOURI GAME</strong><br>مجله اخبار بازی‌های کامپیوتر و اندروید • MG FOOTBALL CENTER</footer>
+<footer class="foot"><strong style="color:#ff5966">MANSOURI GAME</strong><br>مجله اخبار بازی و ورزش • MG SPORTS NEWS • MG FOOTBALL CENTER</footer>
 <script>
 'use strict';
 const FEEDS=[
