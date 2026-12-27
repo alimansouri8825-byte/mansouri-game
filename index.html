@@ -513,7 +513,7 @@ body.mg-lite .card:after,body.mg-lite .popular-card:after{display:none!important
   var screen=document.getElementById('loading-screen');
   if(screen){screen.style.opacity='0';screen.style.visibility='hidden';screen.style.pointerEvents='none';}
  }
- window.setTimeout(releaseLoader,5200);
+ window.setTimeout(releaseLoader,3000);
  window.addEventListener('error',function(){window.setTimeout(releaseLoader,300);});
  window.addEventListener('unhandledrejection',function(){window.setTimeout(releaseLoader,300);});
 })();
@@ -652,7 +652,7 @@ function render(){
  });
 }
 function setStatus(text,kind=''){ $('status').className='status '+kind; $('status').textContent=text; }
-let firstLoadFinished=false;function setLoaderProgress(value,label){const p=Math.max(0,Math.min(100,Math.round(value)));const fill=document.getElementById('loader-fill'),percent=document.getElementById('loader-percent'),state=document.getElementById('loader-state');if(fill)fill.style.width=p+'%';if(percent)percent.textContent=new Intl.NumberFormat('fa-IR').format(p)+'٪';if(state&&label)state.textContent=label;}function finishFirstLoad(){if(firstLoadFinished)return;firstLoadFinished=true;const started=performance.now(),duration=1100;function frame(now){const progress=Math.min(100,((now-started)/duration)*100);setLoaderProgress(progress,progress<100?'در حال آماده‌سازی دنیای بازی‌ها...':'آماده‌ای! خوش اومدی به MANSOURI GAME');if(progress<100)requestAnimationFrame(frame);else{document.body.classList.remove('booting');document.body.classList.add('loaded');const screen=document.getElementById('loading-screen');if(screen){screen.style.opacity='0';screen.style.visibility='hidden';screen.style.pointerEvents='none';}}}requestAnimationFrame(frame);}async function refreshNews(){
+let firstLoadFinished=false;function setLoaderProgress(value,label){const p=Math.max(0,Math.min(100,Math.round(value)));const fill=document.getElementById('loader-fill'),percent=document.getElementById('loader-percent'),state=document.getElementById('loader-state');if(fill)fill.style.width=p+'%';if(percent)percent.textContent=new Intl.NumberFormat('fa-IR').format(p)+'٪';if(state&&label)state.textContent=label;}function finishFirstLoad(){if(firstLoadFinished)return;firstLoadFinished=true;const started=performance.now(),duration=3000;function frame(now){const progress=Math.min(100,((now-started)/duration)*100);setLoaderProgress(progress,progress<100?'در حال آماده‌سازی دنیای بازی‌ها...':'آماده‌ای! خوش اومدی به MANSOURI GAME');if(progress<100)requestAnimationFrame(frame);else{document.body.classList.remove('booting');document.body.classList.add('loaded');const screen=document.getElementById('loading-screen');if(screen){screen.style.opacity='0';screen.style.visibility='hidden';screen.style.pointerEvents='none';}}}requestAnimationFrame(frame);}async function refreshNews(){
  if(busy)return;
  busy=true;
  const refreshButton=$('refresh');
