@@ -367,9 +367,9 @@ let firstLoadFinished=false;function setLoaderProgress(value,label){const p=Math
   else if(!previous.image&&n.image)merged.set(n.link,{...previous,...n});
  });
  allNews=[...merged.values()].sort((a,b)=>dateValue(b.date)-dateValue(a.date));
- allNews.forEach(n=>{if(!n.image)n.image=publisherFallback(n.link)});
  render();renderFeatured();
  await enrichMissingImages(allNews.filter(n=>!n.image).slice(0,80));
+ try{localStorage.setItem('mansouriGameNews',JSON.stringify(allNews.slice(0,160)))}catch{}
  try{localStorage.setItem('mansouriGameNews',JSON.stringify(allNews.slice(0,160)))}catch(e){}
  render();renderFeatured();
   const now=new Date().toLocaleTimeString('fa-IR');
