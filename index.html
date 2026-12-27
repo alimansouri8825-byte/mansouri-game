@@ -254,6 +254,20 @@ header:before,header:after{width:360px;height:360px;top:-245px;filter:blur(8px)}
 </main>
 <footer class="foot"><strong style="color:#ff5966">MANSOURI GAME</strong><br>مجله تخصصی بازی‌های ویدیویی</footer>
 <script>
+/* Independent loader safety timer: the page must never stay behind the intro. */
+(function(){
+ function releaseLoader(){
+  document.body.classList.remove('booting');
+  document.body.classList.add('loaded');
+  var screen=document.getElementById('loading-screen');
+  if(screen){screen.style.opacity='0';screen.style.visibility='hidden';screen.style.pointerEvents='none';}
+ }
+ window.setTimeout(releaseLoader,5200);
+ window.addEventListener('error',function(){window.setTimeout(releaseLoader,300);});
+ window.addEventListener('unhandledrejection',function(){window.setTimeout(releaseLoader,300);});
+})();
+</script>
+<script>
 'use strict';
 const FEEDS=[
  {name:'گیمفا',url:'https://gamefa.com/feed/',type:'mixed'},
@@ -354,7 +368,7 @@ function render(){
  }).join('');
 }
 function setStatus(text,kind=''){ $('status').className='status '+kind; $('status').textContent=text; }
-let firstLoadFinished=false;function setLoaderProgress(value,label){const p=Math.max(0,Math.min(100,Math.round(value)));const fill=document.getElementById('loader-fill'),percent=document.getElementById('loader-percent'),state=document.getElementById('loader-state');if(fill)fill.style.width=p+'%';if(percent)percent.textContent=new Intl.NumberFormat('fa-IR').format(p)+'٪';if(state&&label)state.textContent=label;}function finishFirstLoad(){if(firstLoadFinished)return;const started=Date.now(),duration=5000;const timer=setInterval(()=>{const progress=Math.min(100,((Date.now()-started)/duration)*100);setLoaderProgress(progress,progress<100?'در حال آماده‌سازی دنیای بازی‌ها...':'آماده‌ای! خوش اومدی به MANSOURI GAME');},50);setTimeout(()=>{clearInterval(timer);firstLoadFinished=true;setLoaderProgress(100,'آماده‌ای! خوش اومدی به MANSOURI GAME');document.body.classList.remove('booting');document.body.classList.add('loaded');},duration);}async function refreshNews(){
+let firstLoadFinished=false;function setLoaderProgress(value,label){const p=Math.max(0,Math.min(100,Math.round(value)));const fill=document.getElementById('loader-fill'),percent=document.getElementById('loader-percent'),state=document.getElementById('loader-state');if(fill)fill.style.width=p+'%';if(percent)percent.textContent=new Intl.NumberFormat('fa-IR').format(p)+'٪';if(state&&label)state.textContent=label;}function finishFirstLoad(){if(firstLoadFinished)return;firstLoadFinished=true;const started=Date.now(),duration=4200;const timer=setInterval(()=>{const progress=Math.min(100,((Date.now()-started)/duration)*100);setLoaderProgress(progress,progress<100?'در حال آماده‌سازی دنیای بازی‌ها...':'آماده‌ای! خوش اومدی به MANSOURI GAME');},50);setTimeout(()=>{clearInterval(timer);setLoaderProgress(100,'آماده‌ای! خوش اومدی به MANSOURI GAME');document.body.classList.remove('booting');document.body.classList.add('loaded');const screen=document.getElementById('loading-screen');if(screen){screen.style.opacity='0';screen.style.visibility='hidden';screen.style.pointerEvents='none';}},duration);}async function refreshNews(){
  if(busy)return;busy=true;$('refresh').disabled=true;$('refresh').textContent='در حال دریافت…';
  setStatus('در حال دریافت تازه‌ترین خبرها از رسانه‌ها…');if(!firstLoadFinished)setLoaderProgress(12,'در حال اتصال به رسانه‌های گیم فارسی');let completedFeeds=0;const results=await Promise.allSettled(FEEDS.map(async feed=>{try{return await getFeed(feed)}finally{completedFeeds++;if(!firstLoadFinished)setLoaderProgress(15+Math.round(completedFeeds/FEEDS.length*80),'دریافت خبر از '+feed.name+' • '+completedFeeds+' از '+FEEDS.length)}}));
  let incoming=[];let ok=0;let failed=[];
