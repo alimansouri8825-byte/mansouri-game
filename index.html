@@ -212,10 +212,10 @@ header:before,header:after{width:360px;height:360px;top:-245px;filter:blur(8px)}
 .popular-card{isolation:isolate;min-height:155px;justify-content:flex-end;padding:18px;background:linear-gradient(0deg,#070811f2,#07081155),linear-gradient(135deg,#251126,#101626)}
 .popular-card:before{content:"";position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;opacity:.72;transition:transform .6s}
 .popular-card:hover:before{transform:scale(1.08)}
-.popular-card:nth-child(1):before{background-image:url('https://images.unsplash.com/photo-1603481546238-487240415921?auto=format&fit=crop&w=700&q=80')}
-.popular-card:nth-child(2):before{background-image:url('https://images.unsplash.com/photo-1587573089734-09cb69c0f2c5?auto=format&fit=crop&w=700&q=80')}
-.popular-card:nth-child(3):before{background-image:url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=80')}
-.popular-card:nth-child(4):before{background-image:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=80')}
+.popular-card:nth-child(1):before{background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg')}
+.popular-card:nth-child(2):before{background-image:url('https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/MC_TheWildUpdate_540x300.png')}
+.popular-card:nth-child(3):before{background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/2669320/header.jpg')}
+.popular-card:nth-child(4):before{background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1938090/header.jpg')}
 .popular-card b,.popular-card span,.popular-card small{position:relative;text-shadow:0 2px 9px #000}
 .upcoming-art{height:145px;background-size:cover;background-position:center;position:relative;isolation:isolate;overflow:hidden}
 .upcoming-art:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#080811bb,#08081122)}
@@ -252,7 +252,7 @@ header:before,header:after{width:360px;height:360px;top:-245px;filter:blur(8px)}
 <div id="grid" class="grid"><div class="empty">در حال دریافت خبرها…</div></div>
 <p class="small">خبرها و تصاویر از فیدهای رسانه‌های فارسی‌زبان دریافت می‌شوند. برای خواندن متن کامل، وارد وب‌سایت منبع شوید. نمایش تصویر به وجود تصویر در فید و در دسترس بودن سرور تصویر بستگی دارد.</p>
 </main>
-<footer class="foot"><strong style="color:#ff5966">MANSOURI GAME</strong><br>مجله اخبار بازی و ورزش • MG SPORTS NEWS</footer>
+<footer class="foot"><strong style="color:#ff5966">MANSOURI GAME</strong><br>مجله تخصصی بازی‌های ویدیویی</footer>
 <script>
 'use strict';
 const FEEDS=[
@@ -266,13 +266,18 @@ const $=id=>document.getElementById(id);
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function validUrl(s){try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}}
 function extractImage(item){
- if(item.thumbnail&&validUrl(item.thumbnail))return validUrl(item.thumbnail);
- if(item.enclosure&&item.enclosure.link&&validUrl(item.enclosure.link))return validUrl(item.enclosure.link);
- const html=(item.content||'')+' '+(item.description||'');
+ const candidates=[
+  item.thumbnail,item.enclosure?.link,item.enclosure?.url,item.enclosure?.thumbnail,
+  item.image,item.image_url,item.itunes?.image,item['media:thumbnail']?.url,
+  item['media:content']?.url,item.media?.thumbnail?.url,item.media?.content?.url
+ ];
+ for(const candidate of candidates){const u=validUrl(typeof candidate==='string'?candidate:(candidate?.url||candidate?.href||''));if(u)return u}
+ const html=[item.content,item.description,item.summary].filter(Boolean).join(' ');
  const doc=new DOMParser().parseFromString(html,'text/html');
- const img=doc.querySelector('img[src],img[data-src]');
- if(img)return validUrl(img.getAttribute('src')||img.getAttribute('data-src'));
- return '';
+ const img=doc.querySelector('img[src],img[data-src],img[data-original],source[srcset]');
+ if(img){const raw=img.getAttribute('src')||img.getAttribute('data-src')||img.getAttribute('data-original')||(img.getAttribute('srcset')||'').split(',')[0].trim().split(' ')[0];const u=validUrl(raw);if(u)return u}
+ const match=html.match(/(?:src|content)=["'](https?:[^"' ]+\.(?:jpg|jpeg|png|webp)(?:\?[^"']*)?)["']/i);
+ return match?validUrl(match[1]):'';
 }
 function categoryFor(feed,item){
  if(feed.type!=='mixed')return feed.type;
@@ -298,7 +303,7 @@ function render(){
  const list=allNews.filter(n=>(activeFilter==='all'||n.category===activeFilter)&&(!q||(n.title+' '+n.description+' '+n.source).toLocaleLowerCase().includes(q)));
  if(!list.length){$('grid').innerHTML='<div class="empty">خبری برای نمایش پیدا نشد. دکمه بروزرسانی را بزن یا فیلتر دیگری انتخاب کن.</div>';return}
  $('grid').innerHTML=list.map(n=>{
-  const image=n.image?'<img class="thumb" src="'+esc(n.image)+'" alt="'+esc(n.title)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'noimg\',textContent:\'تصویر در دسترس نیست\'}))">':'<div class="noimg">تصویری در فید ناشر نبود</div>';
+  const image=n.image?'<img class="thumb" src="'+esc(n.image)+'" alt="'+esc(n.title)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\\'div\\'),{className:\\'noimg\\',textContent:\\'تصویر این خبر بارگذاری نشد\\'}))">':'<div class="noimg">تصویر در فید این خبر موجود نیست</div>';
   const date=dateValue(n.date);const dateText=date?new Date(date).toLocaleString('fa-IR'):'تاریخ در فید ثبت نشده';
   return '<article class="card">'+image+'<div class="info"><span class="tag">'+(n.category==='PC'?'کامپیوتر 💻':'اندروید 📱')+'</span><h3>'+esc(n.title)+'</h3>'+(n.description?'<p class="desc">'+esc(n.description)+'</p>':'')+'<div class="meta">'+esc(dateText)+'</div></div></article>';
  }).join('');
@@ -313,7 +318,7 @@ let firstLoadFinished=false;function setLoaderProgress(value,label){const p=Math
  [...allNews,...incoming].forEach(n=>{if(n.link&&!merged.has(n.link))merged.set(n.link,n)});
  allNews=[...merged.values()].sort((a,b)=>dateValue(b.date)-dateValue(a.date));
  try{localStorage.setItem('mansouriGameNews',JSON.stringify(allNews.slice(0,160)))}catch(e){}
- render();
+ render();renderFeatured();
   const now=new Date().toLocaleTimeString('fa-IR');
  if(ok){setStatus('بروزرسانی انجام شد • '+ok+' منبع پاسخ داد • '+allNews.length+' خبر در فهرست • آخرین بررسی: '+now+(failed.length?' • منابع ناموفق: '+failed.join('، '):''),failed.length?'':'ok')}
  else{setStatus('اتصال به سرویس دریافت خبر برقرار نشد. خبرهای ذخیره‌شده قبلی حفظ شده‌اند. اتصال اینترنت یا سرویس RSS را دوباره بررسی کن.','error')}
