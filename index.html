@@ -307,6 +307,7 @@ function extractImage(item){
 function publisherFallback(link){
  try{return 'https://www.google.com/s2/favicons?domain_url='+encodeURIComponent(new URL(link).origin)+'&sz=256'}catch{return ''}
 }
+function isPublisherFallback(image){return typeof image==='string'&&image.includes('google.com/s2/favicons')}
 async function fetchPublisherImage(articleUrl){
  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),8000);
  try{
@@ -331,7 +332,8 @@ async function enrichMissingImages(items){
  const workers=Array.from({length:Math.min(4,queue.length)},async()=>{
   while(cursor<queue.length){
    const item=queue[cursor++];
-   item.image=await fetchPublisherImage(item.link)||publisherFallback(item.link);
+   const publisherImage=await fetchPublisherImage(item.link);
+   if(publisherImage)item.image=publisherImage;
    try{localStorage.setItem('mansouriGameNews',JSON.stringify(allNews.slice(0,160)))}catch{}
    render();renderFeatured();
   }
@@ -406,7 +408,7 @@ let firstLoadFinished=false;function setLoaderProgress(value,label){const p=Math
    if(!news||!news.link)return;
    const previous=merged.get(news.link);
    if(!previous)merged.set(news.link,news);
-   else if(!previous.image&&news.image)merged.set(news.link,{...previous,...news});
+   else if((!previous.image||isPublisherFallback(previous.image))&&news.image&&!isPublisherFallback(news.image))merged.set(news.link,{...previous,...news});
   });
   allNews=[...merged.values()].sort((a,b)=>dateValue(b.date)-dateValue(a.date));
   try{localStorage.setItem('mansouriGameNews',JSON.stringify(allNews.slice(0,160)))}catch(storageError){console.debug('News cache unavailable:',storageError)}
@@ -431,7 +433,7 @@ document.addEventListener('pointermove',e=>{document.documentElement.style.setPr
 
 try{
  const saved=JSON.parse(localStorage.getItem('mansouriGameNews')||'[]');
- if(Array.isArray(saved))allNews=saved.filter(item=>item&&typeof item==='object'&&typeof item.title==='string'&&validUrl(item.link)).slice(0,160);
+ if(Array.isArray(saved))allNews=saved.filter(item=>item&&typeof item==='object'&&typeof item.title==='string'&&validUrl(item.link)).map(item=>({...item,image:isPublisherFallback(item.image)?'':item.image})).slice(0,160);
  render();renderFeatured();
  if(allNews.length)setStatus('خبرهای ذخیره‌شده نمایش داده شدند؛ در حال بررسی خبرهای تازه…');
 }catch(cacheError){console.debug('Saved news cache could not be read:',cacheError);allNews=[];}
