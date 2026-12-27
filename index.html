@@ -242,18 +242,61 @@ header:before,header:after{width:360px;height:360px;top:-245px;filter:blur(8px)}
 .popular-card{background:linear-gradient(145deg,#101321,#080b14)}.popular-card:before{z-index:0}.popular-card span,.popular-card b,.popular-card small{position:relative;z-index:1}
 .upcoming-art{background-size:cover;background-position:center;filter:saturate(1.18) contrast(1.05);text-shadow:0 3px 18px #000;isolation:isolate;color:#fff}.upcoming-art:after{z-index:0;pointer-events:none}
 @media(max-width:600px){.hero{min-height:360px}.mg-visual-tile{min-height:160px}}
+
+/* ===== MANSOURI LIVE SYSTEM MONITOR ===== */
+.system-launch{max-width:1320px;margin:22px auto;padding:0 18px}
+.system-launch-card{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px;border:1px solid #28bfff66;border-radius:20px;background:radial-gradient(circle at 10% 50%,#087acb2b,transparent 42%),linear-gradient(120deg,#171020,#0c1420);box-shadow:0 16px 42px #0007,0 0 28px #168dff17}
+.system-launch-card b{display:block;font-size:clamp(17px,3vw,23px);margin-bottom:8px}.system-launch-card p{margin:0;color:#b9c7d4;font-size:12px;line-height:2}
+.system-launch-btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:13px 18px;border-radius:12px;color:#fff;text-decoration:none;font-weight:bold;background:linear-gradient(135deg,#087acb,#a51d70);border:1px solid #55caff88;box-shadow:0 7px 22px #168dff33}
+#system-monitor{scroll-margin-top:18px;margin:30px auto;padding:24px 18px;border:1px solid #28bfff66;border-radius:22px;background:linear-gradient(145deg,#101522f5,#0b0b13f7);box-shadow:0 24px 65px #0008,0 0 35px #168dff19}
+.sm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.sm-head h2{margin:0;font-size:clamp(20px,4vw,27px)}.sm-live{color:#8de5a8;font-size:11px}.sm-live:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#48e28b;margin-left:7px;box-shadow:0 0 12px #48e28b}
+.sm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.sm-card{min-width:0;padding:16px;border:1px solid #ffffff17;border-radius:15px;background:linear-gradient(145deg,#1b2030,#10111b);box-shadow:inset 0 1px #ffffff0b}
+.sm-label{display:block;color:#9fb0c2;font-size:11px;margin-bottom:12px}.sm-value{display:block;color:#fff;font-size:clamp(19px,4vw,27px);font-weight:900;direction:ltr;text-align:right;overflow-wrap:anywhere}.sm-note{display:block;color:#8f9aaa;font-size:10px;line-height:1.8;margin-top:8px}
+.sm-bar{height:5px;border-radius:10px;background:#ffffff14;margin-top:12px;overflow:hidden}.sm-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#087acb,#38d3ff);border-radius:10px;transition:width .3s}
+.sm-unavailable{border-color:#a96b3544}.sm-unavailable .sm-value{color:#ffc17d;font-size:17px}
+.sm-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.sm-actions button{font:inherit;cursor:pointer;border:1px solid #28bfff66;border-radius:11px;padding:11px 15px;color:#fff;background:#168dff22}
+.sm-disclaimer{margin-top:16px;padding:13px 15px;border:1px solid #ffbd5b44;border-radius:12px;color:#d9c6a9;font-size:11px;line-height:2;background:#ffbd5b0b}
+.sm-back{color:#75d7ff;text-decoration:none;font-size:12px}
+@media(max-width:600px){.system-launch{padding:0 13px}.system-launch-card{align-items:flex-start;flex-direction:column;padding:18px}.system-launch-btn{width:100%}#system-monitor{padding:17px 12px}.sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sm-card{padding:12px}.sm-value{font-size:19px}}
+
 </style></head>
 <body class="booting"><div id="loading-screen"><div class="loader-orbit"></div><div class="loader-orbit orbit-two"></div><div class="loader-core"><div class="logo loader-logo"><span class="mg-mark">MG</span><span class="brand-name">MANSOURI GAME</span></div><div class="loader-caption">در حال آماده‌سازی دنیای بازی‌ها...</div><div class="loader-percent" id="loader-percent">۰٪</div><div class="loader-track"><div id="loader-fill"></div></div><div class="loader-state" id="loader-state">در حال اتصال به منابع خبری</div></div></div>
 <header><div class="logo"><span class="mg-mark">MG</span><span class="brand-name">MANSOURI GAME</span></div><div class="sub">اخبار فارسی بازی • PC & ANDROID</div></header>
-<section class="hero"><div class="hero-kicker">WELCOME TO THE GAMEVERSE</div><h1>دنیای بازی، همیشه به‌روز!</h1><p>خبرهای تازه، بازی‌های محبوب و تاریخ انتشار بازی‌های آینده<br>همه در یک پایگاه گیمینگ</p><div class="hero-actions"><a href="#featured" class="hero-link">اخبار ویژه</a><a href="#upcoming" class="hero-link ghost">بازی‌های آینده</a></div><div class="hero-orb"></div></section><section class="mg-visual-gallery" aria-label="گالری تصاویر گیمینگ">
+<section class="hero"><div class="hero-kicker">WELCOME TO THE GAMEVERSE</div><h1>دنیای بازی، همیشه به‌روز!</h1><p>خبرهای تازه، بازی‌های محبوب و تاریخ انتشار بازی‌های آینده<br>همه در یک پایگاه گیمینگ</p><div class="hero-actions"><a href="#featured" class="hero-link">اخبار ویژه</a><a href="#upcoming" class="hero-link ghost">بازی‌های آینده</a><a href="#system-monitor" class="hero-link ghost">مانیتور زنده سیستم</a></div><div class="hero-orb"></div></section><section class="mg-visual-gallery" aria-label="گالری تصاویر گیمینگ">
  <article class="mg-visual-tile"><div class="mg-visual-copy"><span>ULTIMATE GAMING WORLD</span><b>وارد دنیای هیجان‌انگیز بازی‌ها شو</b></div></article>
  <article class="mg-visual-tile"><div class="mg-visual-copy"><span>ESPORTS</span><b>دنیای رقابت و هیجان</b></div></article>
  <article class="mg-visual-tile"><div class="mg-visual-copy"><span>GAMING GEAR</span><b>تجهیزات و دنیای گیم</b></div></article>
-</section><section id="featured" class="feature-wrap"><div class="section-head"><span>FEATURED NEWS</span><b>اخبار ویژه</b></div><div id="featured-slider" class="featured-slider"><div class="feature-placeholder">در حال آماده‌سازی اخبار ویژه…</div></div></section>
+</section>
+<section class="system-launch" aria-label="مانیتور زنده سیستم">
+ <div class="system-launch-card"><div><b>🖥️ MANSOURI LIVE SYSTEM MONITOR</b><p>داشبورد زنده مشخصات دستگاه، نرخ فریم مرورگر، باتری و وضعیت اتصال اینترنت</p></div><a class="system-launch-btn" href="#system-monitor">ورود به مانیتور سیستم ←</a></div>
+</section>
+<section id="featured" class="feature-wrap"><div class="section-head"><span>FEATURED NEWS</span><b>اخبار ویژه</b></div><div id="featured-slider" class="featured-slider"><div class="feature-placeholder">در حال آماده‌سازی اخبار ویژه…</div></div></section>
 <main>
 <section class="popular-section"><div class="section-head"><span>POPULAR GAMES</span><b>بازی‌های محبوب</b></div><div class="popular-grid"><div class="popular-card"><img class="popular-art-img" src="https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg" alt="GTA V" loading="lazy"><span>01</span><b>GTA V</b><small>OPEN WORLD</small></div><div class="popular-card"><img class="popular-art-img" src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/MC_TheWildUpdate_540x300.png" alt="Minecraft" loading="lazy"><span>02</span><b>Minecraft</b><small>SANDBOX</small></div><div class="popular-card"><img class="popular-art-img" src="https://cdn.akamai.steamstatic.com/steam/apps/2669320/header.jpg" alt="EA SPORTS FC" loading="lazy"><span>03</span><b>EA SPORTS FC</b><small>SPORTS</small></div><div class="popular-card"><img class="popular-art-img" src="https://cdn.akamai.steamstatic.com/steam/apps/1938090/header.jpg" alt="Call of Duty" loading="lazy"><span>04</span><b>Call of Duty</b><small>ACTION</small></div></div></section>
 <section id="upcoming" class="upcoming-section"><div class="section-head"><span>UPCOMING GAMES</span><b>بازی‌های آینده</b></div><div class="upcoming-grid"><div class="upcoming-card"><div class="upcoming-art art-one">GTA VI</div><h3>Grand Theft Auto VI</h3><p>عرضه جهانی: ۱۹ نوامبر ۲۰۲۶</p><strong class="release-status released">● منتشر شده</strong></div><div class="upcoming-card"><div class="upcoming-art art-two">THE WITCHER</div><h3>The Witcher 4</h3><p>پنجره انتشار اعلام‌شده: سال ۲۰۲۸</p><strong class="release-status">● در انتظار تاریخ دقیق</strong></div><div class="upcoming-card"><div class="upcoming-art art-three">FABLE</div><h3>Fable</h3><p>تاریخ انتشار: ۲۳ فوریه ۲۰۲۷</p><div class="release-countdown" id="fable-countdown" aria-live="polite"><div><b id="fable-days">--</b><span>روز</span></div><div><b id="fable-hours">--</b><span>ساعت</span></div><div><b id="fable-minutes">--</b><span>دقیقه</span></div><div><b id="fable-seconds">--</b><span>ثانیه</span></div></div></div></div></section>
 
+
+
+<section id="system-monitor" aria-label="مانیتور زنده سیستم">
+ <div class="sm-head"><div><span class="hero-kicker">LIVE DEVICE DASHBOARD</span><h2>مانیتور زنده سیستم</h2></div><span class="sm-live" id="sm-live-state">در حال آماده‌سازی</span></div>
+ <div class="sm-grid">
+  <article class="sm-card"><span class="sm-label">FPS مرورگر</span><strong class="sm-value" id="sm-fps">--</strong><span class="sm-note">نرخ فریم همین صفحه، نه FPS بازی‌ها</span><div class="sm-bar"><i id="sm-fps-bar"></i></div></article>
+  <article class="sm-card"><span class="sm-label">پردازنده · هسته‌های منطقی</span><strong class="sm-value" id="sm-cores">--</strong><span class="sm-note">تعداد هسته‌هایی که مرورگر گزارش می‌کند</span></article>
+  <article class="sm-card"><span class="sm-label">حافظه دستگاه</span><strong class="sm-value" id="sm-ram">--</strong><span class="sm-note">برآورد کلی مرورگر؛ میزان RAM مصرف‌شده سیستم نیست</span></article>
+  <article class="sm-card"><span class="sm-label">باتری</span><strong class="sm-value" id="sm-battery">--</strong><span class="sm-note" id="sm-battery-note">در صورت پشتیبانی مرورگر</span><div class="sm-bar"><i id="sm-battery-bar"></i></div></article>
+  <article class="sm-card"><span class="sm-label">اتصال اینترنت</span><strong class="sm-value" id="sm-network">--</strong><span class="sm-note" id="sm-network-note">نوع اتصال و تخمین سرعت اعلام‌شده مرورگر</span></article>
+  <article class="sm-card"><span class="sm-label">نمایشگر</span><strong class="sm-value" id="sm-screen">--</strong><span class="sm-note">ابعاد فضای نمایشگر در مرورگر</span></article>
+  <article class="sm-card"><span class="sm-label">گرافیک</span><strong class="sm-value" id="sm-gpu">در حال بررسی</strong><span class="sm-note" id="sm-gpu-note">اطلاعاتی که WebGL اجازه نمایش می‌دهد</span></article>
+  <article class="sm-card"><span class="sm-label">حافظه مصرفی همین تب</span><strong class="sm-value" id="sm-jsmem">--</strong><span class="sm-note">فقط حافظه جاوااسکریپت این تب، در مرورگرهای پشتیبانی‌شده</span></article>
+  <article class="sm-card sm-unavailable"><span class="sm-label">دمای CPU / GPU</span><strong class="sm-value">غیرقابل دسترسی</strong><span class="sm-note">مرورگر اجازه خواندن سنسور دمای سخت‌افزار را نمی‌دهد</span></article>
+  <article class="sm-card sm-unavailable"><span class="sm-label">سرعت فن</span><strong class="sm-value">غیرقابل دسترسی</strong><span class="sm-note">برای خواندن RPM فن، برنامه کمکی سیستم‌عامل لازم است</span></article>
+  <article class="sm-card sm-unavailable"><span class="sm-label">درصد استفاده CPU / GPU</span><strong class="sm-value">غیرقابل دسترسی</strong><span class="sm-note">سایت به آمار مصرف کل سیستم دسترسی مستقیم ندارد</span></article>
+ </div>
+ <div class="sm-actions"><button type="button" id="sm-refresh">↻ تازه‌سازی مشخصات</button><a class="sm-back" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'})">بازگشت به بالای سایت ↑</a></div>
+ <div class="sm-disclaimer">نکته: این داشبورد روی گوشی و لپ‌تاپ با یک رابط مشترک کار می‌کند. FPS فقط نرخ نمایش همین صفحه است و معیار FPS بازی نیست. دما، دور فن و مصرف واقعی CPU/GPU از طریق یک وب‌سایت عادی قابل خواندن نیستند؛ برای نمایش آن‌ها به برنامه کمکی نصب‌شده و اتصال امن نیاز است.</div>
+</section>
 
 <h2>📰 آخرین اخبار گیمینگ</h2>
 <div class="toolbar"><input id="search" type="search" placeholder="🔍 جست‌وجوی عنوان یا خبر..." autocomplete="off"><button id="refresh" class="btn primary">⟳ بروزرسانی خبرها</button></div>
@@ -499,6 +542,63 @@ function updateFableCountdown(){
 }
 updateFableCountdown();setInterval(updateFableCountdown,1000);
 
+
+function smSet(id,value){const el=$(id);if(el)el.textContent=value}
+function smUpdateDevice(){
+ const cores=navigator.hardwareConcurrency;
+ smSet('sm-cores',cores?String(cores):'نامشخص');
+ const ram=navigator.deviceMemory;
+ smSet('sm-ram',ram?('حدود '+ram+' GB'):'در دسترس نیست');
+ smSet('sm-screen',(screen.width||0)+' × '+(screen.height||0));
+ const conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+ if(conn){
+  const type=conn.effectiveType||conn.type||'نامشخص';
+  smSet('sm-network',type.toUpperCase());
+  smSet('sm-network-note',conn.downlink?('سرعت تخمینی مرورگر: '+conn.downlink+' Mbps'+(conn.rtt?' · تأخیر '+conn.rtt+' ms':'')):'اطلاعات سرعت در دسترس نیست');
+ }else{smSet('sm-network','نامشخص');smSet('sm-network-note','مرورگر این اطلاعات را ارائه نمی‌کند')}
+ const mem=performance.memory;
+ if(mem&&mem.usedJSHeapSize){smSet('sm-jsmem',(mem.usedJSHeapSize/1048576).toFixed(1)+' MB')}
+ else smSet('sm-jsmem','پشتیبانی نمی‌شود');
+ try{
+  const canvas=document.createElement('canvas');
+  const gl=canvas.getContext('webgl')||canvas.getContext('experimental-webgl');
+  if(gl){
+   const ext=gl.getExtension('WEBGL_debug_renderer_info');
+   const renderer=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'اطلاعات گرافیک محدود شده';
+   smSet('sm-gpu',String(renderer).replace(/^.*ANGLE \((.*)\).*$/,'$1').slice(0,55));
+   smSet('sm-gpu-note','نام گزارش‌شده توسط WebGL؛ ممکن است عمومی یا محدود باشد');
+   gl.getExtension('WEBGL_lose_context')?.loseContext();
+  }else{smSet('sm-gpu','در دسترس نیست')}
+ }catch(e){smSet('sm-gpu','محدود شده')}
+ const battery=navigator.getBattery;
+ if(battery){
+  battery.call(navigator).then(b=>{
+   const paint=()=>{const p=Math.round(b.level*100);smSet('sm-battery',p+'%');smSet('sm-battery-note',b.charging?'در حال شارژ': 'در حال استفاده از باتری');const bar=$('sm-battery-bar');if(bar)bar.style.width=p+'%'};
+   paint();b.addEventListener('levelchange',paint);b.addEventListener('chargingchange',paint);
+  }).catch(()=>{smSet('sm-battery','در دسترس نیست')});
+ }else{smSet('sm-battery','پشتیبانی نمی‌شود');smSet('sm-battery-note','مرورگر اجازه دسترسی به وضعیت باتری را نمی‌دهد')}
+ smSet('sm-live-state','مشخصات به‌روز شد');
+}
+let smFpsActive=false;
+function smStartFps(){
+ if(smFpsActive)return;smFpsActive=true;
+ let frames=0,last=performance.now();
+ function tick(now){
+  if(!smFpsActive)return;
+  frames++;
+  if(now-last>=1000){
+   const fps=Math.round(frames*1000/(now-last));
+   smSet('sm-fps',fps+' FPS');
+   const bar=$('sm-fps-bar');if(bar)bar.style.width=Math.min(100,fps/60*100)+'%';
+   frames=0;last=now;
+  }
+  requestAnimationFrame(tick);
+ }
+ requestAnimationFrame(tick);
+}
+
+if($("sm-refresh"))$("sm-refresh").addEventListener("click",smUpdateDevice);
+const smSection=$("system-monitor");if(smSection){const smObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){smUpdateDevice();smStartFps();smObserver.disconnect()}},{threshold:.15});smObserver.observe(smSection)}
 finishFirstLoad();refreshNews();setInterval(refreshNews,20*60*1000);
 </script>
 </body></html>
