@@ -369,14 +369,34 @@ async function getFeed(feed){
  }finally{clearTimeout(timer)}
 }
 function render(){
- const q=$('search').value.trim().toLocaleLowerCase();
- const list=allNews.filter(n=>(activeFilter==='all'||n.category===activeFilter)&&(!q||(n.title+' '+n.description+' '+n.source).toLocaleLowerCase().includes(q)));
- if(!list.length){$('grid').innerHTML='<div class="empty">خبری برای نمایش پیدا نشد. دکمه بروزرسانی را بزن یا فیلتر دیگری انتخاب کن.</div>';return}
- $('grid').innerHTML=list.map(n=>{
-  const image='<img class="thumb" src="'+esc(n.image||publisherFallback(n.link))+'" alt="'+esc(n.title)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'https://www.google.com/s2/favicons?domain_url='+encodeURIComponent(new URL(\''+esc(n.link)+'\').origin)+'&sz=256\';this.classList.add(\'publisher-fallback\')">';
-  const date=dateValue(n.date);const dateText=date?new Date(date).toLocaleString('fa-IR'):'تاریخ در فید ثبت نشده';
-  return '<article class="card">'+image+'<div class="info"><span class="tag">'+(n.category==='PC'?'کامپیوتر 💻':'اندروید 📱')+'</span><h3>'+esc(n.title)+'</h3>'+(n.description?'<p class="desc">'+esc(n.description)+'</p>':'')+'<div class="meta">'+esc(dateText)+'</div></div></article>';
+ const searchBox=$('search');
+ const q=searchBox?searchBox.value.trim().toLocaleLowerCase():'';
+ const list=allNews.filter(news=>(activeFilter==='all'||news.category===activeFilter)&&(!q||(news.title+' '+news.description+' '+news.source).toLocaleLowerCase().includes(q)));
+ const grid=$('grid');
+ if(!grid)return;
+ if(!list.length){grid.innerHTML='<div class="empty">خبری برای نمایش پیدا نشد. دکمه بروزرسانی را بزن یا فیلتر دیگری انتخاب کن.</div>';return}
+ grid.innerHTML=list.map(news=>{
+  const fallback=publisherFallback(news.link);
+  const imageUrl=news.image||fallback;
+  const image='<img class="thumb" src="'+esc(imageUrl)+'" data-fallback="'+esc(fallback)+'" alt="'+esc(news.title)+'" loading="lazy" referrerpolicy="no-referrer">';
+  const timestamp=dateValue(news.date);
+  const dateText=timestamp?new Date(timestamp).toLocaleString('fa-IR'):'تاریخ در فید ثبت نشده';
+  return '<article class="card">'+image+'<div class="info"><span class="tag">'+(news.category==='PC'?'کامپیوتر 💻':'اندروید 📱')+'</span><h3>'+esc(news.title)+'</h3>'+(news.description?'<p class="desc">'+esc(news.description)+'</p>':'')+'<div class="meta">'+esc(dateText)+'</div></div></article>';
  }).join('');
+ grid.querySelectorAll('img.thumb').forEach(img=>{
+  img.addEventListener('error',()=>{
+   if(!img.dataset.fallbackTried&&img.dataset.fallback){
+    img.dataset.fallbackTried='1';
+    img.src=img.dataset.fallback;
+    img.classList.add('publisher-fallback');
+   }else{
+    const placeholder=document.createElement('div');
+    placeholder.className='noimg';
+    placeholder.textContent='تصویر این خبر در دسترس نیست';
+    img.replaceWith(placeholder);
+   }
+  },{once:false});
+ });
 }
 function setStatus(text,kind=''){ $('status').className='status '+kind; $('status').textContent=text; }
 let firstLoadFinished=false;function setLoaderProgress(value,label){const p=Math.max(0,Math.min(100,Math.round(value)));const fill=document.getElementById('loader-fill'),percent=document.getElementById('loader-percent'),state=document.getElementById('loader-state');if(fill)fill.style.width=p+'%';if(percent)percent.textContent=new Intl.NumberFormat('fa-IR').format(p)+'٪';if(state&&label)state.textContent=label;}function finishFirstLoad(){if(firstLoadFinished)return;firstLoadFinished=true;const started=Date.now(),duration=4200;const timer=setInterval(()=>{const progress=Math.min(100,((Date.now()-started)/duration)*100);setLoaderProgress(progress,progress<100?'در حال آماده‌سازی دنیای بازی‌ها...':'آماده‌ای! خوش اومدی به MANSOURI GAME');},50);setTimeout(()=>{clearInterval(timer);setLoaderProgress(100,'آماده‌ای! خوش اومدی به MANSOURI GAME');document.body.classList.remove('booting');document.body.classList.add('loaded');const screen=document.getElementById('loading-screen');if(screen){screen.style.opacity='0';screen.style.visibility='hidden';screen.style.pointerEvents='none';}},duration);}async function refreshNews(){
