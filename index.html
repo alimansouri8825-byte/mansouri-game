@@ -370,7 +370,6 @@ let firstLoadFinished=false;function setLoaderProgress(value,label){const p=Math
  render();renderFeatured();
  await enrichMissingImages(allNews.filter(n=>!n.image).slice(0,80));
  try{localStorage.setItem('mansouriGameNews',JSON.stringify(allNews.slice(0,160)))}catch{}
- try{localStorage.setItem('mansouriGameNews',JSON.stringify(allNews.slice(0,160)))}catch(e){}
  render();renderFeatured();
   const now=new Date().toLocaleTimeString('fa-IR');
  if(ok){setStatus('بروزرسانی انجام شد • '+ok+' منبع پاسخ داد • '+allNews.length+' خبر در فهرست • آخرین بررسی: '+now+(failed.length?' • منابع ناموفق: '+failed.join('، '):''),failed.length?'':'ok')}
@@ -378,7 +377,7 @@ let firstLoadFinished=false;function setLoaderProgress(value,label){const p=Math
  busy=false;$('refresh').disabled=false;$('refresh').textContent='⟳ بروزرسانی خبرها';
 }
 
-function renderFeatured(){const box=$('featured-slider');if(!box)return;const picks=allNews.slice(0,5);if(!picks.length){box.innerHTML='<div class="feature-placeholder">اخبار ویژه پس از دریافت خبرها اینجا نمایش داده می‌شوند.</div>';return}let idx=0;const paint=()=>{const n=picks[idx];box.innerHTML='<div class="featured-item" style="'+(n.image?'--feature-image:linear-gradient(90deg,#09070de8,#09070d55),url(&quot;'+esc(n.image)+'&quot;)':'')+'"><div><span class="tag">خبر ویژه</span><h3>'+esc(n.title)+'</h3><button class="btn primary" id="feature-next">خبر بعدی ←</button></div></div>';const b=$('feature-next');if(b)b.onclick=()=>{idx=(idx+1)%picks.length;paint()}};paint()}
+function renderFeatured(){const box=$('featured-slider');if(!box)return;const picks=allNews.slice(0,5);if(!picks.length){box.innerHTML='<div class="feature-placeholder">اخبار ویژه پس از دریافت خبرها اینجا نمایش داده می‌شوند.</div>';return}let idx=0;const paint=()=>{const n=picks[idx];box.innerHTML='<div class="featured-item" style="'+((n.image||publisherFallback(n.link))?'--feature-image:linear-gradient(90deg,#09070de8,#09070d55),url(&quot;'+esc(n.image||publisherFallback(n.link))+'&quot;)':'')+'"><div><span class="tag">خبر ویژه</span><h3>'+esc(n.title)+'</h3><button class="btn primary" id="feature-next">خبر بعدی ←</button></div></div>';const b=$('feature-next');if(b)b.onclick=()=>{idx=(idx+1)%picks.length;paint()}};paint()}
 document.addEventListener('pointermove',e=>{document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px')},{passive:true});
 
 try{const saved=JSON.parse(localStorage.getItem('mansouriGameNews')||'[]');if(Array.isArray(saved))allNews=saved;render();renderFeatured();if(allNews.length)setStatus('خبرهای ذخیره‌شده نمایش داده شدند؛ در حال بررسی خبرهای تازه…')}catch(e){}
