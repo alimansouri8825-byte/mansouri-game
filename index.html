@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b14"><meta name="description" content="MANSOURI GAME؛ دنیای اخبار، بازی‌های محبوب و معرفی بازی‌های آینده با تجربه‌ای سینمایی."><title>MANSOURI GAME | اخبار بازی</title>
+<link rel="icon" type="image/svg+xml" href="./assets/brand/mansouri-game-overdrive-circuit.svg">
 <style>
 :root{color-scheme:dark;--bg:#07070b;--panel:#15131b;--red:#ff304f;--red2:#a90028;--muted:#aaa4b2;--line:rgba(255,255,255,.1);--glass:rgba(22,18,29,.76)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -480,9 +481,12 @@ body.mg-lite .loader-mark,body.mg-lite .mg-mark{filter:none!important;box-shadow
 body.mg-lite .popular-art-img{transition:none!important}
 body.mg-lite .card:after,body.mg-lite .popular-card:after{display:none!important}
 @media(prefers-reduced-motion:reduce){#loading-screen *,body:not(.booting){animation:none!important;transition:none!important}}
+.mg-symbol{object-fit:contain!important}
+#loading-screen .mg-symbol{filter:drop-shadow(0 0 10px #00dff5) drop-shadow(0 0 22px #8b45ff)}
+#top .mg-symbol,.mg-fallback-mark .mg-symbol{filter:drop-shadow(0 0 8px #00dff5) drop-shadow(0 0 15px #8b45ff)}
 </style></head>
-<body class="booting"><div id="loading-screen"><div class="loader-orbit"></div><div class="loader-orbit orbit-two"></div><div class="loader-core"><div class="logo loader-logo"><span class="mg-mark" aria-label="نشان اختصاصی MANSOURI GAME"><img class="mg-symbol" src="https://assets.promptbase.com/DALLE_IMAGES/IhAJZkzTJOa80z7TVed4GltyQUi1/resized/1687784737553_800x800.webp?alt=media&token=c26f8c8f-7096-490b-aca3-1a86a949b65d" alt="لوگوی سایبرپانکی MANSOURI GAME" loading="eager" decoding="async"></span></div><div class="loader-brand">MANSOURI <span>GAME</span></div><div class="loader-edition">NEXT-GEN GAMING EXPERIENCE</div><div class="loader-caption">در حال آماده‌سازی دنیای بازی‌ها...</div><div class="loader-percent" id="loader-percent">۰٪</div><div class="loader-track"><div id="loader-fill"></div></div><div class="loader-state" id="loader-state">در حال اتصال به منابع خبری</div></div></div>
-<header id="top"><div class="logo"><span class="mg-mark" aria-label="نشان اختصاصی MANSOURI GAME"><img class="mg-symbol" src="https://assets.promptbase.com/DALLE_IMAGES/IhAJZkzTJOa80z7TVed4GltyQUi1/resized/1687784737553_800x800.webp?alt=media&token=c26f8c8f-7096-490b-aca3-1a86a949b65d" alt="لوگوی سایبرپانکی MANSOURI GAME" loading="eager" decoding="async"></span></div><div class="sub">اخبار فارسی بازی • PC & ANDROID</div></header>
+<body class="booting"><div id="loading-screen"><div class="loader-orbit"></div><div class="loader-orbit orbit-two"></div><div class="loader-core"><div class="logo loader-logo"><span class="mg-mark" aria-label="نشان اختصاصی MANSOURI GAME"><img class="mg-symbol" src="./assets/brand/mansouri-game-overdrive-circuit.svg" alt="نشان اختصاصی MANSOURI GAME — OVERDRIVE CIRCUIT" loading="eager" decoding="async"></span></div><div class="loader-brand">MANSOURI <span>GAME</span></div><div class="loader-edition">NEXT-GEN GAMING EXPERIENCE</div><div class="loader-caption">در حال آماده‌سازی دنیای بازی‌ها...</div><div class="loader-percent" id="loader-percent">۰٪</div><div class="loader-track"><div id="loader-fill"></div></div><div class="loader-state" id="loader-state">در حال اتصال به منابع خبری</div></div></div>
+<header id="top"><div class="logo"><span class="mg-mark" aria-label="نشان اختصاصی MANSOURI GAME"><img class="mg-symbol" src="./assets/brand/mansouri-game-overdrive-circuit.svg" alt="نشان اختصاصی MANSOURI GAME — OVERDRIVE CIRCUIT" loading="eager" decoding="async"></span></div><div class="sub">اخبار فارسی بازی • PC & ANDROID</div></header>
 <section class="hero"><div class="hero-kicker">WELCOME TO THE GAMEVERSE</div><h1>دنیای بازی، همیشه به‌روز!</h1><p>خبرهای تازه، بازی‌های محبوب و تاریخ انتشار بازی‌های آینده<br>همه در یک پایگاه گیمینگ</p><div class="hero-actions"><a href="#featured" class="hero-link">اخبار ویژه</a><a href="#upcoming" class="hero-link ghost">بازی‌های آینده</a></div><div class="hero-orb"></div></section><section class="mg-visual-gallery" aria-label="گالری تصاویر گیمینگ">
  <article class="mg-visual-tile"><div class="mg-visual-copy"><span>ULTIMATE GAMING WORLD</span><b>وارد دنیای هیجان‌انگیز بازی‌ها شو</b></div></article>
  <article class="mg-visual-tile"><div class="mg-visual-copy"><span>ESPORTS</span><b>دنیای رقابت و هیجان</b></div></article>
@@ -635,7 +639,7 @@ function render(){
  grid.innerHTML=visible.map(news=>{
   const image=news.image
    ? '<img class="thumb" src="'+esc(news.image)+'" alt="'+esc(news.title)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
-   : '<div class="mg-news-fallback" role="img" aria-label="لوگوی MANSOURI GAME"><span class="mg-fallback-mark" aria-hidden="true"><img class="mg-symbol" src="https://assets.promptbase.com/DALLE_IMAGES/IhAJZkzTJOa80z7TVed4GltyQUi1/resized/1687784737553_800x800.webp?alt=media&token=c26f8c8f-7096-490b-aca3-1a86a949b65d" alt="لوگوی سایبرپانکی MANSOURI GAME" loading="eager" decoding="async"></span><b>MANSOURI GAME</b><small>GAMING NEWS</small></div>';
+   : '<div class="mg-news-fallback" role="img" aria-label="لوگوی MANSOURI GAME"><span class="mg-fallback-mark" aria-hidden="true"><img class="mg-symbol" src="./assets/brand/mansouri-game-overdrive-circuit.svg" alt="نشان اختصاصی MANSOURI GAME — OVERDRIVE CIRCUIT" loading="eager" decoding="async"></span><b>MANSOURI GAME</b><small>GAMING NEWS</small></div>';
   const timestamp=dateValue(news.date);
   const dateText=timestamp?new Date(timestamp).toLocaleString('fa-IR'):'تاریخ در فید ثبت نشده';
   return '<article class="card">'+image+'<div class="info"><span class="tag">'+(news.category==='PC'?'کامپیوتر 💻':'اندروید 📱')+'</span><h3>'+esc(news.title)+'</h3>'+(news.description?'<p class="desc">'+esc(news.description)+'</p>':'')+'<div class="meta">'+esc(news.source||'منبع خبری')+' · '+esc(dateText)+'</div><a class="read" href="'+esc(news.link)+'" target="_blank" rel="noopener noreferrer">مطالعه خبر ←</a></div></article>';
@@ -646,7 +650,7 @@ function render(){
    fallback.className='mg-news-fallback';
    fallback.setAttribute('role','img');
    fallback.setAttribute('aria-label','لوگوی MANSOURI GAME');
-   fallback.innerHTML='<span class="mg-fallback-mark" aria-hidden="true"><img class="mg-symbol" src="https://assets.promptbase.com/DALLE_IMAGES/IhAJZkzTJOa80z7TVed4GltyQUi1/resized/1687784737553_800x800.webp?alt=media&token=c26f8c8f-7096-490b-aca3-1a86a949b65d" alt="لوگوی سایبرپانکی MANSOURI GAME" loading="eager" decoding="async"></span><b>MANSOURI GAME</b><small>GAMING NEWS</small>';
+   fallback.innerHTML='<span class="mg-fallback-mark" aria-hidden="true"><img class="mg-symbol" src="./assets/brand/mansouri-game-overdrive-circuit.svg" alt="نشان اختصاصی MANSOURI GAME — OVERDRIVE CIRCUIT" loading="eager" decoding="async"></span><b>MANSOURI GAME</b><small>GAMING NEWS</small>';
    img.replaceWith(fallback);
   },{once:true});
  });
