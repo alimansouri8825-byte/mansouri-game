@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+<title id="title">MANSOURI GAME — Azadi Tower Edition</title><desc id="desc">A detailed original vector emblem inspired by Tehran's Azadi Tower, in black, ivory and Persian turquoise.</desc>
+<defs>
+ <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4d6"/><stop offset=".48" stop-color="#d7c6a0"/><stop offset="1" stop-color="#8f7955"/></linearGradient>
+ <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5fffea"/><stop offset="1" stop-color="#008d91"/></linearGradient>
+ <radialGradient id="bg"><stop stop-color="#20252a"/><stop offset="1" stop-color="#07090c"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="1200" rx="120" fill="url(#bg)"/>
+<circle cx="600" cy="485" r="365" fill="none" stroke="#27e5d0" stroke-opacity=".22" stroke-width="3"/>
+<circle cx="600" cy="485" r="325" fill="none" stroke="#d7c6a0" stroke-opacity=".3" stroke-width="2" stroke-dasharray="5 17"/>
+<path d="M170 855H1030" stroke="#26e4d0" stroke-width="3" opacity=".6"/>
+<!-- Azadi Tower: four flared structural legs, central pointed Persian arch, and upper lattice crown -->
+<g filter="url(#glow)" stroke-linejoin="round">
+ <path d="M390 775 L465 405 Q477 344 520 303 L548 274 Q565 256 600 256 Q635 256 652 274 L680 303 Q723 344 735 405 L810 775 L713 775 L660 443 Q651 397 625 371 L600 348 L575 371 Q549 397 540 443 L487 775Z" fill="url(#stone)" stroke="#fff0c8" stroke-width="5"/>
+ <path d="M465 405 Q600 468 735 405" fill="none" stroke="#9e8a66" stroke-width="13"/>
+ <path d="M487 775 L535 514 Q550 444 600 407 Q650 444 665 514 L713 775" fill="none" stroke="#67563f" stroke-width="12"/>
+ <path d="M526 775 L558 543 Q570 478 600 454 Q630 478 642 543 L674 775" fill="none" stroke="#f7e9c7" stroke-width="9"/>
+ <path d="M560 775 L578 574 Q585 529 600 512 Q615 529 622 574 L640 775" fill="#10171a" stroke="#d8c8a4" stroke-width="7"/>
+ <path d="M580 775 L590 607 Q594 579 600 568 Q606 579 610 607 L620 775" fill="#071013" stroke="#25dcca" stroke-width="5"/>
+ <!-- crown tile / lattice geometry -->
+ <path d="M520 303 L548 274 Q565 256 600 256 Q635 256 652 274 L680 303" fill="none" stroke="url(#cyan)" stroke-width="8"/>
+ <path d="M548 274 L570 321 L600 348 L630 321 L652 274 M535 295 L575 371 M665 295 L625 371" fill="none" stroke="#8f8065" stroke-width="6"/>
+ <path d="M570 321 L600 286 L630 321 M555 344 L600 385 L645 344" fill="none" stroke="#f3e3bf" stroke-width="5"/>
+ <!-- base plinth -->
+ <path d="M350 775 H850 L890 823 H310Z" fill="#b9a783" stroke="#f1dfb8" stroke-width="5"/>
+ <path d="M310 823H890V848H310Z" fill="#776548"/>
+ <path d="M400 775H800" stroke="#fff0c8" stroke-width="7"/>
+</g>
+<text x="600" y="945" text-anchor="middle" fill="#f7f0df" font-family="Arial,sans-serif" font-size="94" font-weight="900" letter-spacing="8">MANSOURI</text>
+<text x="600" y="1040" text-anchor="middle" fill="url(#cyan)" font-family="Arial,sans-serif" font-size="105" font-weight="900" letter-spacing="25">GAME</text>
+<text x="600" y="1100" text-anchor="middle" fill="#9eaaab" font-family="Arial,sans-serif" font-size="24" letter-spacing="12">TEHRAN • IRAN • GAMING</text>
+</svg>
