@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" role="img" aria-labelledby="t d">
+<title id="t">MANSOURI GAME — APEX PREDATOR</title><desc id="d">Premium black and crimson competitive gaming crest featuring a fierce stylized wolf head, razor-edged geometry and an MG insignia.</desc>
+<defs>
+ <linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#b8c0ca"/><stop offset=".7" stop-color="#59616d"/><stop offset="1" stop-color="#202630"/></linearGradient>
+ <linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6a76"/><stop offset=".45" stop-color="#ed1234"/><stop offset="1" stop-color="#790019"/></linearGradient>
+ <filter id="gl"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="1200" rx="100" fill="#08090d"/>
+<path d="M600 95 1010 270 945 735 600 970 255 735 190 270Z" fill="#10151c" stroke="#aab2bd" stroke-width="9"/>
+<path d="M600 135 960 290 900 710 600 910 300 710 240 290Z" fill="none" stroke="#d81735" stroke-width="8"/>
+<path d="M300 260 440 350 600 290 760 350 900 260 850 500 760 680 600 820 440 680 350 500Z" fill="#0a0d12" stroke="#56616e" stroke-width="6"/>
+<!-- ears -->
+<path d="M355 450 275 225 495 350 600 410 705 350 925 225 845 450" fill="url(#w)" stroke="#f4f6f9" stroke-width="8" stroke-linejoin="bevel"/>
+<path d="M365 405 325 290 470 385 520 455M835 405 875 290 730 385 680 455" fill="#a50e29" stroke="#f02a46" stroke-width="5"/>
+<!-- cheek plates -->
+<path d="M365 430 520 455 575 600 485 735 390 650Z" fill="url(#w)" stroke="#fff" stroke-width="6"/>
+<path d="M835 430 680 455 625 600 715 735 810 650Z" fill="url(#w)" stroke="#fff" stroke-width="6"/>
+<path d="M390 515 510 520 480 565 400 575Z" fill="#f51e3d" filter="url(#gl)"/>
+<path d="M810 515 690 520 720 565 800 575Z" fill="#f51e3d" filter="url(#gl)"/>
+<!-- brow and eyes -->
+<path d="M365 465 535 485 570 540 470 530Z" fill="#252c36" stroke="#aeb8c4" stroke-width="5"/>
+<path d="M835 465 665 485 630 540 730 530Z" fill="#252c36" stroke="#aeb8c4" stroke-width="5"/>
+<path d="M420 500 525 510 475 535Z" fill="#ff2345"/><path d="M780 500 675 510 725 535Z" fill="#ff2345"/>
+<!-- muzzle -->
+<path d="M510 565 600 520 690 565 655 690 600 755 545 690Z" fill="#202731" stroke="#d8dee6" stroke-width="6"/>
+<path d="M545 585 600 615 655 585 630 660 600 690 570 660Z" fill="url(#r)"/>
+<path d="M565 705 600 735 635 705" fill="none" stroke="#f5f7fa" stroke-width="10"/>
+<!-- fangs -->
+<path d="M420 600 485 635 455 700 405 650ZM780 600 715 635 745 700 795 650Z" fill="#f3f5f8"/>
+<path d="M600 305V380M350 740 430 785M850 740 770 785" stroke="#e91b39" stroke-width="9"/>
+<text x="600" y="1030" text-anchor="middle" fill="#f5f6f8" font-family="Arial,sans-serif" font-size="88" font-weight="900" letter-spacing="7">MANSOURI</text>
+<text x="600" y="1120" text-anchor="middle" fill="url(#r)" font-family="Arial,sans-serif" font-size="88" font-weight="900" letter-spacing="24">GAME</text>
+</svg>
