@@ -782,7 +782,7 @@ function updateFableCountdown(){
 updateFableCountdown();setInterval(updateFableCountdown,1000);
 
 
-function startCinematicIntro(){const intro=document.getElementById('mg-cinematic-intro');if(intro){intro.classList.add('mg-intro-out');intro.setAttribute('aria-hidden','true');}window.setTimeout(finishFirstLoad,5000);}
+function startCinematicIntro(){const intro=document.getElementById('mg-cinematic-intro');if(intro){intro.classList.add('mg-intro-out');intro.setAttribute('aria-hidden','true');}finishFirstLoad();}
 startCinematicIntro();refreshNews();setInterval(refreshNews,20*60*1000);
 </script>
 
