@@ -586,9 +586,8 @@ body.mg-lite #mg-cinematic-intro .mg-intro-emblem:before,body.mg-lite #mg-cinema
   var screen=document.getElementById('loading-screen');
   if(screen){screen.style.opacity='0';screen.style.visibility='hidden';screen.style.pointerEvents='none';}
  }
- window.setTimeout(releaseLoader,9000);
- window.addEventListener('error',function(){window.setTimeout(releaseLoader,300);});
- window.addEventListener('unhandledrejection',function(){window.setTimeout(releaseLoader,300);});
+ window.setTimeout(releaseLoader,12000);
+
 })();
 </script>
 <script>
