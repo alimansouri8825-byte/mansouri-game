@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+<title id="title">MANSOURI GAME — Esports Master Emblem</title>
+<desc id="desc">Original premium esports gaming logo: angular M monogram integrated with a precision game controller, red energy blades, dark graphite shield and bold MANSOURI GAME wordmark.</desc>
+<defs>
+ <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6262"/><stop offset=".38" stop-color="#f0192f"/><stop offset="1" stop-color="#8b001b"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#f5f7fa"/><stop offset=".45" stop-color="#8c96a3"/><stop offset="1" stop-color="#303843"/></linearGradient>
+ <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#202630"/><stop offset=".55" stop-color="#0b0e13"/><stop offset="1" stop-color="#252a32"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="18" result="blur"/><feOffset dy="12" result="off"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="redglow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#fff" stroke-opacity=".035" stroke-width="2"/></pattern>
+</defs>
+<!-- canvas -->
+<rect width="1200" height="1200" rx="112" fill="#080a0e"/>
+<rect x="28" y="28" width="1144" height="1144" rx="92" fill="url(#grid)" stroke="#343a44" stroke-width="3"/>
+<path d="M105 170H275L330 115M1095 170H925L870 115M105 1030H275L330 1085M1095 1030H925L870 1085" fill="none" stroke="#d51d32" stroke-width="8" opacity=".8"/>
+<!-- emblem shield -->
+<g filter="url(#shadow)">
+ <path d="M600 112 930 255 900 625Q874 825 600 970Q326 825 300 625L270 255Z" fill="#050609" stroke="url(#steel)" stroke-width="13"/>
+ <path d="M600 145 895 272 868 615Q846 786 600 918Q354 786 332 615L305 272Z" fill="url(#dark)" stroke="#aab2bd" stroke-width="4"/>
+ <path d="M600 168 864 285 840 604Q818 757 600 877Q382 757 360 604L336 285Z" fill="none" stroke="#e51b35" stroke-width="8"/>
+ <path d="M600 190 820 290 800 590Q780 720 600 824Q420 720 400 590L380 290Z" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3"/>
+</g>
+<!-- energy wings / speed cuts -->
+<g filter="url(#redglow)">
+ <path d="M355 365 205 305 300 420 205 410 365 500 405 455Z" fill="url(#red)"/>
+ <path d="M845 365 995 305 900 420 995 410 835 500 795 455Z" fill="url(#red)"/>
+ <path d="M360 555 245 535 355 610 280 625 405 670Z" fill="#d71932"/>
+ <path d="M840 555 955 535 845 610 920 625 795 670Z" fill="#d71932"/>
+</g>
+<!-- central custom M: angular, symmetrical, negative-space cut -->
+<path d="M425 600 425 340 505 340 600 475 695 340 775 340 775 600 690 600 690 470 600 590 510 470 510 600Z" fill="url(#steel)" stroke="#f4f6f8" stroke-width="5" stroke-linejoin="bevel"/>
+<path d="M510 600 600 710 690 600 650 600 600 660 550 600Z" fill="url(#red)"/>
+<!-- controller silhouette integrated below M -->
+<path d="M430 640Q450 620 485 630L540 650H660L715 630Q750 620 770 640Q795 660 785 710L765 790Q755 825 720 815L665 770H535L480 815Q445 825 435 790L415 710Q405 660 430 640Z" fill="#0b0e13" stroke="url(#red)" stroke-width="12"/>
+<path d="M475 690H545M510 655V725" stroke="#f2f4f7" stroke-width="17" stroke-linecap="round"/>
+<circle cx="690" cy="680" r="13" fill="#ff344d"/><circle cx="725" cy="715" r="13" fill="#ff344d"/>
+<circle cx="680" cy="745" r="8" fill="#8f9aa8"/>
+<!-- small tech detailing -->
+<path d="M450 285H540M660 285H750M450 845H540M660 845H750" stroke="#e5e7eb" stroke-opacity=".5" stroke-width="5"/>
+<path d="M600 235V290M600 840V875" stroke="#f12a43" stroke-width="6"/>
+</g>
+<!-- wordmark -->
+<path d="M155 1000H1045" stroke="#454b55" stroke-width="3"/>
+<path d="M245 1000H955" stroke="#e51b35" stroke-width="7"/>
+<text x="600" y="1080" text-anchor="middle" fill="#f4f5f7" font-family="Arial, Helvetica, sans-serif" font-size="91" font-weight="900" letter-spacing="8">MANSOURI</text>
+<text x="600" y="1160" text-anchor="middle" fill="#f32b43" font-family="Arial, Helvetica, sans-serif" font-size="83" font-weight="900" letter-spacing="24">GAME</text>
+</svg>
